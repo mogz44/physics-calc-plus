@@ -100,7 +100,15 @@ class InferenceEngine {
       final double candidate = formula.calculate(knownValues);
       if (candidate.isNaN || candidate.isInfinite) continue;
 
-      if (!_valuesMatch(existing, candidate)) {
+      // Karekökle bulunan ters formüller yalnızca pozitif kökü verir; kayıtlı
+      // değer işaretli (negatif hareket) olabilir. Bu formüllerde yalnızca
+      // büyüklük karşılaştırılır, işaret farkı çelişki sayılmaz.
+      final bool signAgnostic = _signAgnosticFormulaIds.contains(formula.id);
+      final bool matches = signAgnostic
+          ? _valuesMatch(existing.abs(), candidate.abs())
+          : _valuesMatch(existing, candidate);
+
+      if (!matches) {
         conflicts.add(InferenceConflict(
           formulaId: formula.id,
           targetQuantityId: formula.targetQuantityId,
@@ -118,6 +126,18 @@ class InferenceEngine {
       conflicts: conflicts,
     );
   }
+
+  /// Pozitif karekök döndüren ve hedefi işaretli olabilen (hız, akım, gerilim)
+  /// formüller: işaret farkı çelişki sayılmaz.
+  static const Set<String> _signAgnosticFormulaIds = {
+    'kinematics_v0_from_vad',
+    'kinematics_vel_from_v0ad',
+    'kinetic_energy_velocity',
+    'centripetal_velocity',
+    'electric_current_from_PR',
+    'electric_voltage_from_PR',
+    'voltage_from_EC',
+  };
 
   /// Kayan nokta türetim zincirlerindeki birikimli hataya toleranslı eşitlik.
   static bool _valuesMatch(double a, double b) {

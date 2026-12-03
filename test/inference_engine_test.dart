@@ -369,6 +369,38 @@ void extraFormulaTests() {
       expect(r.allKnownValues['distance_d'], closeTo(75, 1e-9));
     });
 
+    test('Negatif işaretli hareket sahte çelişki üretmez (v0=-10, a=2, t=3)', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.initialVelocity, value: -10, selectedUnit: StandardUnits.findUnit('initialVelocity_v0', 'm_s')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.acceleration, value: 2, selectedUnit: StandardUnits.findUnit('accel_a', 'm_s2')),
+        InputRowModel(rowId: '3', quantity: StandardQuantities.time, value: 3, selectedUnit: StandardUnits.findUnit('time_t', 's')),
+      ]);
+      expect(r.allKnownValues['velocity_v'], closeTo(-4, 1e-9));
+      expect(r.allKnownValues['distance_d'], closeTo(-21, 1e-9));
+      expect(r.hasConflicts, isFalse);
+    });
+
+    test('Kütle de verilince (kinetik enerji tersi) sahte çelişki çıkmaz', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.mass, value: 2, selectedUnit: StandardUnits.findUnit('mass_m', 'kg')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.initialVelocity, value: -10, selectedUnit: StandardUnits.findUnit('initialVelocity_v0', 'm_s')),
+        InputRowModel(rowId: '3', quantity: StandardQuantities.acceleration, value: 2, selectedUnit: StandardUnits.findUnit('accel_a', 'm_s2')),
+        InputRowModel(rowId: '4', quantity: StandardQuantities.time, value: 3, selectedUnit: StandardUnits.findUnit('time_t', 's')),
+      ]);
+      expect(r.hasConflicts, isFalse);
+    });
+
+    test('Büyüklük farkı olan işaretli girdiler hâlâ çelişki sayılır', () {
+      // v0=-10, a=2, d=-21 ile v=7 büyüklükçe uyuşmaz (gerçek v=4)
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.initialVelocity, value: -10, selectedUnit: StandardUnits.findUnit('initialVelocity_v0', 'm_s')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.acceleration, value: 2, selectedUnit: StandardUnits.findUnit('accel_a', 'm_s2')),
+        InputRowModel(rowId: '3', quantity: StandardQuantities.distance, value: -21, selectedUnit: StandardUnits.findUnit('distance_d', 'm')),
+        InputRowModel(rowId: '4', quantity: StandardQuantities.velocity, value: 7, selectedUnit: StandardUnits.findUnit('velocity_v', 'm_s')),
+      ]);
+      expect(r.hasConflicts, isTrue);
+    });
+
     test('Tutarlı kinematik zincirinde çelişki çıkmaz', () {
       final r = InferenceEngine().solve([
         InputRowModel(rowId: '1', quantity: StandardQuantities.initialVelocity, value: 10, selectedUnit: StandardUnits.findUnit('initialVelocity_v0', 'm_s')),

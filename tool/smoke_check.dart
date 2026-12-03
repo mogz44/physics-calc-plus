@@ -187,6 +187,32 @@ void main() {
   checkClose(r.allKnownValues['resistance_R'], 1, 'CR8: R=rho*L/A=1');
   check(!r.allKnownValues.containsKey('distance_d'), 'CR8: resistivity L not displacement');
 
+  // ---- Regression: signed motion must not report false conflicts ----
+  r = InferenceEngine().solve([
+    row('1', StandardQuantities.initialVelocity, -10, 'm_s'),
+    row('2', StandardQuantities.acceleration, 2, 'm_s2'),
+    row('3', StandardQuantities.time, 3, 's'),
+  ]);
+  checkClose(r.allKnownValues['velocity_v'], -4, 'CR10: v=-4');
+  checkClose(r.allKnownValues['distance_d'], -21, 'CR10: d=-21');
+  check(!r.hasConflicts, 'CR10: signed motion has no conflicts. conflicts=${r.conflicts}');
+
+  r = InferenceEngine().solve([
+    row('1', StandardQuantities.initialVelocity, -10, 'm_s'),
+    row('2', StandardQuantities.acceleration, 2, 'm_s2'),
+    row('3', StandardQuantities.distance, -21, 'm'),
+    row('4', StandardQuantities.velocity, 7, 'm_s'),
+  ]);
+  check(r.hasConflicts, 'CR10: magnitude mismatch still flagged');
+
+  r = InferenceEngine().solve([
+    row('1', StandardQuantities.mass, 2, 'kg'),
+    row('2', StandardQuantities.initialVelocity, -10, 'm_s'),
+    row('3', StandardQuantities.acceleration, 2, 'm_s2'),
+    row('4', StandardQuantities.time, 3, 's'),
+  ]);
+  check(!r.hasConflicts, 'CR10: signed motion with mass has no conflicts. conflicts=${r.conflicts}');
+
   // ---- Regression: plate distance for E = V/d ----
   r = InferenceEngine().solve([
     row('1', StandardQuantities.voltage, 100, 'volt'),
