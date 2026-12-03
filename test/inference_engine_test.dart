@@ -162,4 +162,39 @@ void extraFormulaTests() {
       expect(r.allKnownValues['distance_d'], closeTo(75, 1e-9));
     });
   });
+
+  group('Sabit hız kısayol korumaları (CodeRabbit regresyonları)', () {
+    test('a=0 girildiğinde v=d/t hâlâ çalışır', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.distance, value: 100, selectedUnit: StandardUnits.findUnit('distance_d', 'm')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.time, value: 5, selectedUnit: StandardUnits.findUnit('time_t', 's')),
+        InputRowModel(rowId: '3', quantity: StandardQuantities.acceleration, value: 0, selectedUnit: StandardUnits.findUnit('accel_a', 'm_s2')),
+      ]);
+      expect(r.allKnownValues['velocity_v'], closeTo(20, 1e-9));
+    });
+
+    test('Dairesel harekette zaman verilmesi sonucu değiştirmez', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.velocity, value: 10, selectedUnit: StandardUnits.findUnit('velocity_v', 'm_s')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.radius, value: 5, selectedUnit: StandardUnits.findUnit('radius_r', 'm')),
+        InputRowModel(rowId: '3', quantity: StandardQuantities.time, value: 2, selectedUnit: StandardUnits.findUnit('time_t', 's')),
+        InputRowModel(rowId: '4', quantity: StandardQuantities.mass, value: 2, selectedUnit: StandardUnits.findUnit('mass_m', 'kg')),
+      ]);
+      // Merkezcil ivme ve kuvvet korunmalı
+      expect(r.allKnownValues['accel_a'], closeTo(20, 1e-9));
+      expect(r.allKnownValues['force_F'], closeTo(40, 1e-9));
+      // Doğrusal kısayollar devreye girmemeli
+      expect(r.allKnownValues.containsKey('distance_d'), isFalse);
+    });
+
+    test('Yol verilmişse v0=0 kısayolu bekler (v=20, a=2, d=75)', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.velocity, value: 20, selectedUnit: StandardUnits.findUnit('velocity_v', 'm_s')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.acceleration, value: 2, selectedUnit: StandardUnits.findUnit('accel_a', 'm_s2')),
+        InputRowModel(rowId: '3', quantity: StandardQuantities.distance, value: 75, selectedUnit: StandardUnits.findUnit('distance_d', 'm')),
+      ]);
+      expect(r.allKnownValues['initialVelocity_v0'], closeTo(10, 1e-9));
+      expect(r.allKnownValues['time_t'], closeTo(5, 1e-9));
+    });
+  });
 }

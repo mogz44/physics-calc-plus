@@ -17,9 +17,13 @@ class StandardFormulas {
       latex: 'd = v \\cdot t',
       targetQuantityId: 'distance_d',
       requiredQuantityIds: ['velocity_v', 'time_t'],
-      // İvmeli / ilk hızlı hareket söz konusuysa kinematik denklemler devralır
+      // İvmeli / ilk hızlı hareket söz konusuysa kinematik denklemler devralır.
+      // Sıfır girilen ivme / ilk hız sabit hızlı hareketi engellemez; ancak
+      // yarıçap verilmişse dairesel hareket söz konusudur, bu kural devre dışı kalır.
       isValid: (v) =>
-          !v.containsKey('accel_a') && !v.containsKey('initialVelocity_v0'),
+          (v['accel_a'] ?? 0) == 0 &&
+          (v['initialVelocity_v0'] ?? 0) == 0 &&
+          !v.containsKey('radius_r'),
       calculate: (v) => v['velocity_v']! * v['time_t']!,
     ),
     Formula(
@@ -31,8 +35,9 @@ class StandardFormulas {
       requiredQuantityIds: ['distance_d', 'time_t'],
       isValid: (v) =>
           v['time_t']! != 0 &&
-          !v.containsKey('accel_a') &&
-          !v.containsKey('initialVelocity_v0'),
+          (v['accel_a'] ?? 0) == 0 &&
+          (v['initialVelocity_v0'] ?? 0) == 0 &&
+          !v.containsKey('radius_r'),
       calculate: (v) => v['distance_d']! / v['time_t']!,
     ),
     Formula(
@@ -44,8 +49,9 @@ class StandardFormulas {
       requiredQuantityIds: ['distance_d', 'velocity_v'],
       isValid: (v) =>
           v['velocity_v']! != 0 &&
-          !v.containsKey('accel_a') &&
-          !v.containsKey('initialVelocity_v0'),
+          (v['accel_a'] ?? 0) == 0 &&
+          (v['initialVelocity_v0'] ?? 0) == 0 &&
+          !v.containsKey('radius_r'),
       calculate: (v) => v['distance_d']! / v['velocity_v']!,
     ),
 
@@ -59,8 +65,10 @@ class StandardFormulas {
       latex: 'v = a \\cdot t',
       targetQuantityId: 'velocity_v',
       requiredQuantityIds: ['accel_a', 'time_t'],
-      // İlk hız biliniyorsa v = v0 + a·t formülü devralır
-      isValid: (v) => !v.containsKey('initialVelocity_v0'),
+      // İlk hız biliniyorsa v = v0 + a·t formülü devralır; yarıçap varsa
+      // (dairesel hareket) doğrusal ivme kısayolu kullanılmaz
+      isValid: (v) =>
+          (v['initialVelocity_v0'] ?? 0) == 0 && !v.containsKey('radius_r'),
       calculate: (v) => v['accel_a']! * v['time_t']!,
     ),
     Formula(
@@ -71,7 +79,9 @@ class StandardFormulas {
       targetQuantityId: 'accel_a',
       requiredQuantityIds: ['velocity_v', 'time_t'],
       isValid: (v) =>
-          v['time_t']! != 0 && !v.containsKey('initialVelocity_v0'),
+          v['time_t']! != 0 &&
+          (v['initialVelocity_v0'] ?? 0) == 0 &&
+          !v.containsKey('radius_r'),
       calculate: (v) => v['velocity_v']! / v['time_t']!,
     ),
     Formula(
@@ -81,8 +91,13 @@ class StandardFormulas {
       latex: 't = v / a',
       targetQuantityId: 'time_t',
       requiredQuantityIds: ['velocity_v', 'accel_a'],
+      // Yol (d) biliniyorsa önce zamansız denklem v0'ı belirlemelidir;
+      // aksi halde v0=0 varsayımı verilen yol ile çelişebilir
       isValid: (v) =>
-          v['accel_a']! != 0 && !v.containsKey('initialVelocity_v0'),
+          v['accel_a']! != 0 &&
+          (v['initialVelocity_v0'] ?? 0) == 0 &&
+          !v.containsKey('radius_r') &&
+          !v.containsKey('distance_d'),
       calculate: (v) => v['velocity_v']! / v['accel_a']!,
     ),
 
