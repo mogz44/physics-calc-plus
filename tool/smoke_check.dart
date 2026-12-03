@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import '../lib/engine/inference_engine.dart';
 import '../lib/data/standard_quantities.dart';
 import '../lib/data/standard_units.dart';
@@ -266,4 +268,5 @@ void main() {
   // Full-catalog sweep: every formula on synthetic consistent inputs is
   // already covered above for the changed areas.
   print(failures == 0 ? 'ALL PASS' : '$failures FAILURES');
+  if (failures > 0) exitCode = 1;
 }
