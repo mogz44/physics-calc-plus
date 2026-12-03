@@ -1,5 +1,6 @@
 import '../data/standard_formulas.dart';
 import '../models/formula.dart';
+import '../models/inference_conflict.dart';
 import '../models/inference_result.dart';
 import '../models/inference_step.dart';
 import '../models/input_row_model.dart';
@@ -80,11 +81,45 @@ class InferenceEngine {
       }
     }
 
+    // 3. Tutarlılık denetimi: hedefi zaten bilinen formülleri yeniden
+    // hesapla; sonuç kayıtlı değerle uyuşmuyorsa çelişki olarak raporla
+    // (mevcut değer korunur, üzerine yazılmaz).
+    final List<InferenceConflict> conflicts = [];
+    for (final formula in formulas) {
+      final existing = knownValues[formula.targetQuantityId];
+      if (existing == null) continue;
+
+      final bool hasAllInputs = formula.requiredQuantityIds.every(
+        (reqId) => knownValues.containsKey(reqId),
+      );
+      if (!hasAllInputs) continue;
+      if (!formula.isValid(knownValues)) continue;
+
+      final double candidate = formula.calculate(knownValues);
+      if (candidate.isNaN || candidate.isInfinite) continue;
+
+      if (!_valuesMatch(existing, candidate)) {
+        conflicts.add(InferenceConflict(
+          formulaId: formula.id,
+          targetQuantityId: formula.targetQuantityId,
+          existingValue: existing,
+          alternativeValue: candidate,
+        ));
+      }
+    }
+
     return InferenceResult(
       initialKnownValues: initialValues,
       allKnownValues: knownValues,
       steps: steps,
       newlyDerivedQuantityIds: newlyDerivedIds,
+      conflicts: conflicts,
     );
+  }
+
+  /// Kayan nokta türetim zincirlerindeki birikimli hataya toleranslı eşitlik.
+  static bool _valuesMatch(double a, double b) {
+    final double scale = a.abs() > b.abs() ? a.abs() : b.abs();
+    return (a - b).abs() <= 1e-6 * scale + 1e-12;
   }
 }

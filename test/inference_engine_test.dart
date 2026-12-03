@@ -261,4 +261,31 @@ void extraFormulaTests() {
       expect(r.allKnownValues['force_F'], closeTo(8.9875517923e-3, 1e-9));
     });
   });
+
+  group('Tutarlılık denetimi', () {
+    test('Tutarsız sabit hız girdileri çelişki olarak işaretlenir', () {
+      // v=20, t=5, d=75 sabit hız varsayımıyla bağdaşmaz (v*t=100)
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.velocity, value: 20, selectedUnit: StandardUnits.findUnit('velocity_v', 'm_s')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.time, value: 5, selectedUnit: StandardUnits.findUnit('time_t', 's')),
+        InputRowModel(rowId: '3', quantity: StandardQuantities.distance, value: 75, selectedUnit: StandardUnits.findUnit('distance_d', 'm')),
+      ]);
+      expect(r.hasConflicts, isTrue);
+      expect(
+        r.conflicts.any((c) => c.targetQuantityId == 'distance_d'),
+        isTrue,
+      );
+      // Mevcut değerler korunur
+      expect(r.allKnownValues['distance_d'], closeTo(75, 1e-9));
+    });
+
+    test('Tutarlı kinematik zincirinde çelişki çıkmaz', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.initialVelocity, value: 10, selectedUnit: StandardUnits.findUnit('initialVelocity_v0', 'm_s')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.acceleration, value: 2, selectedUnit: StandardUnits.findUnit('accel_a', 'm_s2')),
+        InputRowModel(rowId: '3', quantity: StandardQuantities.time, value: 5, selectedUnit: StandardUnits.findUnit('time_t', 's')),
+      ]);
+      expect(r.hasConflicts, isFalse);
+    });
+  });
 }
