@@ -116,6 +116,16 @@ class StandardQuantities {
     defaultUnitId: 'watt',
   );
 
+  static const instantaneousPower = PhysicsQuantity(
+    id: 'instantaneousPower_Pinst',
+    name: 'Anlık Güç',
+    nameEn: 'Instantaneous Power',
+    symbol: 'P_ins',
+    icon: '⚡',
+    category: PhysicsCategory.mechanics,
+    defaultUnitId: 'watt',
+  );
+
   static const pressure = PhysicsQuantity(
     id: 'pressure_P',
     name: 'Basınç',
@@ -523,6 +533,7 @@ class StandardQuantities {
     kineticEnergy,
     potentialEnergy,
     power,
+    instantaneousPower,
     pressure,
     momentum,
     impulse,

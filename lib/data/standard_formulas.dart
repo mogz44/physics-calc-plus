@@ -848,16 +848,18 @@ class StandardFormulas {
     ),
 
     // ==========================================
-    // 20. MEKANİK GÜÇ (P = F·v)
+    // 20. MEKANİK GÜÇ (P = F·v) — ANLIK GÜÇ
+    // P = F·v anlık gücü verir; ortalama güç (P = W/t) ile karışmaması
+    // için ayrı bir büyüklük (instantaneousPower_Pinst) kullanır.
     // ==========================================
     Formula(
       id: 'power_from_force_vel',
       groupName: 'Mekanik Güç (P = F·v)',
       groupNameEn: 'Mechanical Power (P = F·v)',
-      description: 'Güç Hesabı',
-      descriptionEn: 'Power Calculation',
+      description: 'Anlık Güç Hesabı',
+      descriptionEn: 'Instantaneous Power Calculation',
       latex: 'P = F \\cdot v',
-      targetQuantityId: 'power_P',
+      targetQuantityId: 'instantaneousPower_Pinst',
       requiredQuantityIds: ['force_F', 'velocity_v'],
       calculate: (v) => v['force_F']! * v['velocity_v']!,
     ),
@@ -869,9 +871,9 @@ class StandardFormulas {
       descriptionEn: 'Force Calculation',
       latex: 'F = P / v',
       targetQuantityId: 'force_F',
-      requiredQuantityIds: ['power_P', 'velocity_v'],
+      requiredQuantityIds: ['instantaneousPower_Pinst', 'velocity_v'],
       isValid: (v) => v['velocity_v']! != 0,
-      calculate: (v) => v['power_P']! / v['velocity_v']!,
+      calculate: (v) => v['instantaneousPower_Pinst']! / v['velocity_v']!,
     ),
     Formula(
       id: 'vel_from_power_force',
@@ -881,9 +883,9 @@ class StandardFormulas {
       descriptionEn: 'Velocity Calculation',
       latex: 'v = P / F',
       targetQuantityId: 'velocity_v',
-      requiredQuantityIds: ['power_P', 'force_F'],
+      requiredQuantityIds: ['instantaneousPower_Pinst', 'force_F'],
       isValid: (v) => v['force_F']! != 0,
-      calculate: (v) => v['power_P']! / v['force_F']!,
+      calculate: (v) => v['instantaneousPower_Pinst']! / v['force_F']!,
     ),
 
     // ==========================================

@@ -88,13 +88,18 @@ class StandardUnits {
   static final potentialEnergyUnits = _createEnergyUnits('energy_Ep');
 
   // --- GÜÇ (power_P) ---
-  static final powerUnits = <PhysicsUnit>[
-    PhysicsUnit.linear(id: 'watt', quantityId: 'power_P', name: 'Watt', nameEn: 'Watt', symbol: 'W', factorToSi: 1.0, isSi: true),
-    PhysicsUnit.linear(id: 'kW', quantityId: 'power_P', name: 'Kilowatt', nameEn: 'Kilowatt', symbol: 'kW', factorToSi: 1000.0),
-    PhysicsUnit.linear(id: 'MW', quantityId: 'power_P', name: 'Megawatt', nameEn: 'Megawatt', symbol: 'MW', factorToSi: 1e6),
-    PhysicsUnit.linear(id: 'hp_metric', quantityId: 'power_P', name: 'Beygir Gücü (Metrik BG)', nameEn: 'Metric Horsepower', symbol: 'BG', factorToSi: 735.49875),
-    PhysicsUnit.linear(id: 'hp_imperial', quantityId: 'power_P', name: 'Horsepower (hp)', nameEn: 'Horsepower (hp)', symbol: 'hp', factorToSi: 745.69987),
+  static List<PhysicsUnit> _createPowerUnitsFor(String qId) => [
+    PhysicsUnit.linear(id: 'watt', quantityId: qId, name: 'Watt', nameEn: 'Watt', symbol: 'W', factorToSi: 1.0, isSi: true),
+    PhysicsUnit.linear(id: 'kW', quantityId: qId, name: 'Kilowatt', nameEn: 'Kilowatt', symbol: 'kW', factorToSi: 1000.0),
+    PhysicsUnit.linear(id: 'MW', quantityId: qId, name: 'Megawatt', nameEn: 'Megawatt', symbol: 'MW', factorToSi: 1e6),
+    PhysicsUnit.linear(id: 'hp_metric', quantityId: qId, name: 'Beygir Gücü (Metrik BG)', nameEn: 'Metric Horsepower', symbol: 'BG', factorToSi: 735.49875),
+    PhysicsUnit.linear(id: 'hp_imperial', quantityId: qId, name: 'Horsepower (hp)', nameEn: 'Horsepower (hp)', symbol: 'hp', factorToSi: 745.69987),
   ];
+
+  static final powerUnits = _createPowerUnitsFor('power_P');
+
+  // --- ANLIK GÜÇ (instantaneousPower_Pinst) ---
+  static final instantaneousPowerUnits = _createPowerUnitsFor('instantaneousPower_Pinst');
 
   // --- BASINÇ (pressure_P) ---
   static final pressureUnits = <PhysicsUnit>[
@@ -376,6 +381,7 @@ class StandardUnits {
     'energy_Ek': kineticEnergyUnits,
     'energy_Ep': potentialEnergyUnits,
     'power_P': powerUnits,
+    'instantaneousPower_Pinst': instantaneousPowerUnits,
     'pressure_P': pressureUnits,
     'momentum_p': momentumUnits,
     'impulse_I': impulseUnits,

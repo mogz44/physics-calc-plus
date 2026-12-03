@@ -197,4 +197,19 @@ void extraFormulaTests() {
       expect(r.allKnownValues['time_t'], closeTo(5, 1e-9));
     });
   });
+
+  group('Anlık ve ortalama güç ayrımı (CodeRabbit regresyonu)', () {
+    test('P=F·v anlık güce, P=W/t ortalama güce gider', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.mass, value: 2, selectedUnit: StandardUnits.findUnit('mass_m', 'kg')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.initialVelocity, value: 10, selectedUnit: StandardUnits.findUnit('initialVelocity_v0', 'm_s')),
+        InputRowModel(rowId: '3', quantity: StandardQuantities.acceleration, value: 2, selectedUnit: StandardUnits.findUnit('accel_a', 'm_s2')),
+        InputRowModel(rowId: '4', quantity: StandardQuantities.time, value: 5, selectedUnit: StandardUnits.findUnit('time_t', 's')),
+      ]);
+      // v = 20 m/s, F = 4 N, d = 75 m, W = 300 J
+      expect(r.allKnownValues['instantaneousPower_Pinst'], closeTo(80, 1e-9));
+      expect(r.allKnownValues['work_W'], closeTo(300, 1e-9));
+      expect(r.allKnownValues['power_P'], closeTo(60, 1e-9));
+    });
+  });
 }
