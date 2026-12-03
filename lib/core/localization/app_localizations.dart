@@ -157,7 +157,6 @@ class AppLocalizations {
   String get developedBy => 'Developed with ♥ by Mogz';
   String get appVersion => 'v1.1.0';
   String get githubLink => 'GitHub';
-  String get izzyLink => 'IzzyOnDroid';
 }
 
 class AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
