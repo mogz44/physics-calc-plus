@@ -397,6 +397,16 @@ class StandardQuantities {
     defaultUnitId: 'm',
   );
 
+  static const conductorLength = PhysicsQuantity(
+    id: 'conductorLength_L',
+    name: 'İletken Uzunluğu',
+    nameEn: 'Conductor Length',
+    symbol: 'L',
+    icon: '〰️',
+    category: PhysicsCategory.electricity,
+    defaultUnitId: 'm',
+  );
+
   // --- TERMODİNAMİK ---
   static const temperature = PhysicsQuantity(
     id: 'temperature_T',
@@ -602,6 +612,7 @@ class StandardQuantities {
     secondCharge,
     resistivity,
     chargeDistance,
+    conductorLength,
     // Termodinamik
     temperature,
     tempChange,

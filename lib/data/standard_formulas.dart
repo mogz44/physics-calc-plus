@@ -1243,9 +1243,9 @@ class StandardFormulas {
       descriptionEn: 'Force on Conductor Calculation',
       latex: 'F = B \\cdot I \\cdot L',
       targetQuantityId: 'force_F',
-      requiredQuantityIds: ['magneticField_B', 'current_I', 'distance_d'],
+      requiredQuantityIds: ['magneticField_B', 'current_I', 'conductorLength_L'],
       calculate: (v) =>
-          v['magneticField_B']! * v['current_I']! * v['distance_d']!,
+          v['magneticField_B']! * v['current_I']! * v['conductorLength_L']!,
     ),
     Formula(
       id: 'magnetic_field_from_FId',
@@ -1255,9 +1255,9 @@ class StandardFormulas {
       descriptionEn: 'Magnetic Field Calculation',
       latex: 'B = F / (I \\cdot L)',
       targetQuantityId: 'magneticField_B',
-      requiredQuantityIds: ['force_F', 'current_I', 'distance_d'],
-      isValid: (v, userIds) => (v['current_I']! * v['distance_d']!) != 0,
-      calculate: (v) => v['force_F']! / (v['current_I']! * v['distance_d']!),
+      requiredQuantityIds: ['force_F', 'current_I', 'conductorLength_L'],
+      isValid: (v, userIds) => (v['current_I']! * v['conductorLength_L']!) != 0,
+      calculate: (v) => v['force_F']! / (v['current_I']! * v['conductorLength_L']!),
     ),
     Formula(
       id: 'current_from_FBd',
@@ -1267,10 +1267,10 @@ class StandardFormulas {
       descriptionEn: 'Current Calculation',
       latex: 'I = F / (B \\cdot L)',
       targetQuantityId: 'current_I',
-      requiredQuantityIds: ['force_F', 'magneticField_B', 'distance_d'],
-      isValid: (v, userIds) => (v['magneticField_B']! * v['distance_d']!) != 0,
+      requiredQuantityIds: ['force_F', 'magneticField_B', 'conductorLength_L'],
+      isValid: (v, userIds) => (v['magneticField_B']! * v['conductorLength_L']!) != 0,
       calculate: (v) =>
-          v['force_F']! / (v['magneticField_B']! * v['distance_d']!),
+          v['force_F']! / (v['magneticField_B']! * v['conductorLength_L']!),
     ),
     Formula(
       id: 'dist_from_FBI',
@@ -1279,7 +1279,7 @@ class StandardFormulas {
       description: 'İletken Uzunluğu Hesabı',
       descriptionEn: 'Conductor Length Calculation',
       latex: 'L = F / (B \\cdot I)',
-      targetQuantityId: 'distance_d',
+      targetQuantityId: 'conductorLength_L',
       requiredQuantityIds: ['force_F', 'magneticField_B', 'current_I'],
       isValid: (v, userIds) => (v['magneticField_B']! * v['current_I']!) != 0,
       calculate: (v) =>
@@ -1348,10 +1348,10 @@ class StandardFormulas {
       descriptionEn: 'Resistance Calculation',
       latex: 'R = \\rho \\frac{L}{A}',
       targetQuantityId: 'resistance_R',
-      requiredQuantityIds: ['resistivity_rho_e', 'distance_d', 'area_A'],
+      requiredQuantityIds: ['resistivity_rho_e', 'conductorLength_L', 'area_A'],
       isValid: (v, userIds) => v['area_A']! != 0,
       calculate: (v) =>
-          v['resistivity_rho_e']! * v['distance_d']! / v['area_A']!,
+          v['resistivity_rho_e']! * v['conductorLength_L']! / v['area_A']!,
     ),
     Formula(
       id: 'resistivity_from_RAL',
@@ -1361,10 +1361,10 @@ class StandardFormulas {
       descriptionEn: 'Resistivity Calculation',
       latex: '\\rho = \\frac{R \\cdot A}{L}',
       targetQuantityId: 'resistivity_rho_e',
-      requiredQuantityIds: ['resistance_R', 'area_A', 'distance_d'],
-      isValid: (v, userIds) => v['distance_d']! != 0,
+      requiredQuantityIds: ['resistance_R', 'area_A', 'conductorLength_L'],
+      isValid: (v, userIds) => v['conductorLength_L']! != 0,
       calculate: (v) =>
-          v['resistance_R']! * v['area_A']! / v['distance_d']!,
+          v['resistance_R']! * v['area_A']! / v['conductorLength_L']!,
     ),
     Formula(
       id: 'dist_from_RA_rho',
@@ -1373,7 +1373,7 @@ class StandardFormulas {
       description: 'Uzunluk Hesabı',
       descriptionEn: 'Length Calculation',
       latex: 'L = \\frac{R \\cdot A}{\\rho}',
-      targetQuantityId: 'distance_d',
+      targetQuantityId: 'conductorLength_L',
       requiredQuantityIds: ['resistance_R', 'area_A', 'resistivity_rho_e'],
       isValid: (v, userIds) => v['resistivity_rho_e']! != 0,
       calculate: (v) =>
@@ -1387,10 +1387,10 @@ class StandardFormulas {
       descriptionEn: 'Cross-section Area Calculation',
       latex: 'A = \\frac{\\rho \\cdot L}{R}',
       targetQuantityId: 'area_A',
-      requiredQuantityIds: ['resistivity_rho_e', 'distance_d', 'resistance_R'],
+      requiredQuantityIds: ['resistivity_rho_e', 'conductorLength_L', 'resistance_R'],
       isValid: (v, userIds) => v['resistance_R']! != 0,
       calculate: (v) =>
-          v['resistivity_rho_e']! * v['distance_d']! / v['resistance_R']!,
+          v['resistivity_rho_e']! * v['conductorLength_L']! / v['resistance_R']!,
     ),
 
     // ==========================================

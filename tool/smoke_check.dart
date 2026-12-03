@@ -169,6 +169,24 @@ void main() {
   ]);
   check(!r.hasConflicts, 'consistency: clean kinematics no conflicts. conflicts=${r.conflicts}');
 
+  // ---- Regression: conductor length separate from displacement ----
+  r = InferenceEngine().solve([
+    row('1', StandardQuantities.magneticField, 2, 'tesla'),
+    row('2', StandardQuantities.current, 3, 'ampere'),
+    row('3', StandardQuantities.conductorLength, 4, 'm'),
+  ]);
+  checkClose(r.allKnownValues['force_F'], 24, 'CR8: wire force=24');
+  check(!r.allKnownValues.containsKey('work_W'), 'CR8: no work from conductor length');
+  check(!r.allKnownValues.containsKey('distance_d'), 'CR8: no displacement from conductor length');
+
+  r = InferenceEngine().solve([
+    row('1', StandardQuantities.resistivity, 2, 'ohm_m'),
+    row('2', StandardQuantities.conductorLength, 4, 'm'),
+    row('3', StandardQuantities.area, 8, 'm2'),
+  ]);
+  checkClose(r.allKnownValues['resistance_R'], 1, 'CR8: R=rho*L/A=1');
+  check(!r.allKnownValues.containsKey('distance_d'), 'CR8: resistivity L not displacement');
+
   // ---- Regression: v0 from d, a, t ----
   r = InferenceEngine().solve([
     row('1', StandardQuantities.distance, 75, 'm'),

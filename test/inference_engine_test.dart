@@ -283,6 +283,29 @@ void extraFormulaTests() {
     });
   });
 
+  group('İletken uzunluğu ayrı büyüklük (CodeRabbit regresyonu)', () {
+    test('B=2, I=3, L=4 -> F=24 ama mekanik iş türetilmez', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.magneticField, value: 2, selectedUnit: StandardUnits.findUnit('magneticField_B', 'tesla')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.current, value: 3, selectedUnit: StandardUnits.findUnit('current_I', 'ampere')),
+        InputRowModel(rowId: '3', quantity: StandardQuantities.conductorLength, value: 4, selectedUnit: StandardUnits.findUnit('conductorLength_L', 'm')),
+      ]);
+      expect(r.allKnownValues['force_F'], closeTo(24, 1e-9));
+      expect(r.allKnownValues.containsKey('work_W'), isFalse);
+      expect(r.allKnownValues.containsKey('distance_d'), isFalse);
+    });
+
+    test('Özdirenç uzunluğu mekanik yol sayılmaz (R=ρL/A)', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.resistivity, value: 2, selectedUnit: StandardUnits.findUnit('resistivity_rho_e', 'ohm_m')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.conductorLength, value: 4, selectedUnit: StandardUnits.findUnit('conductorLength_L', 'm')),
+        InputRowModel(rowId: '3', quantity: StandardQuantities.area, value: 8, selectedUnit: StandardUnits.findUnit('area_A', 'm2')),
+      ]);
+      expect(r.allKnownValues['resistance_R'], closeTo(1, 1e-9));
+      expect(r.allKnownValues.containsKey('distance_d'), isFalse);
+    });
+  });
+
   group('Güç tersleri dairesel bağlamda (CodeRabbit regresyonu)', () {
     test('r=5, v=10, Pinst=0 merkezcil kuvveti 0 yapmaz', () {
       final r = InferenceEngine().solve([
