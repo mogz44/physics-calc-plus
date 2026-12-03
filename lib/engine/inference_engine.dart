@@ -18,11 +18,13 @@ class InferenceEngine {
   InferenceResult solve(List<InputRowModel> inputRows) {
     // 1. Geçerli kullanıcı girdilerini al ve SI birimlerine dönüştür
     final Map<String, double> knownValues = {};
+    final Set<String> userQuantityIds = {};
     for (final row in inputRows) {
       if (row.isValid) {
         final qId = row.quantity!.id;
         final siVal = row.normalizedSiValue!;
         knownValues[qId] = siVal;
+        userQuantityIds.add(qId);
       }
     }
 
@@ -55,7 +57,7 @@ class InferenceEngine {
         }
 
         // Kısıt / matematiksel geçerlilik kontrolü (Sıfıra bölünme, negatif karekök vb.)
-        if (formula.isValid(knownValues)) {
+        if (formula.isValid(knownValues, userQuantityIds)) {
           final double calculated = formula.calculate(knownValues);
 
           // Sayısal geçerlilik kontrolü (NaN veya Infinite değilse)
@@ -93,7 +95,7 @@ class InferenceEngine {
         (reqId) => knownValues.containsKey(reqId),
       );
       if (!hasAllInputs) continue;
-      if (!formula.isValid(knownValues)) continue;
+      if (!formula.isValid(knownValues, userQuantityIds)) continue;
 
       final double candidate = formula.calculate(knownValues);
       if (candidate.isNaN || candidate.isInfinite) continue;

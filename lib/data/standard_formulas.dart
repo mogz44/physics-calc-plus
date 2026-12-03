@@ -20,10 +20,10 @@ class StandardFormulas {
       // İvmeli / ilk hızlı hareket söz konusuysa kinematik denklemler devralır.
       // Sıfır girilen ivme / ilk hız sabit hızlı hareketi engellemez; ancak
       // yarıçap verilmişse dairesel hareket söz konusudur, bu kural devre dışı kalır.
-      isValid: (v) =>
+      isValid: (v, userIds) =>
           (v['accel_a'] ?? 0) == 0 &&
           (v['initialVelocity_v0'] ?? 0) == 0 &&
-          !v.containsKey('radius_r'),
+          !userIds.contains('radius_r'),
       calculate: (v) => v['velocity_v']! * v['time_t']!,
     ),
     Formula(
@@ -33,11 +33,11 @@ class StandardFormulas {
       latex: 'v = d / t',
       targetQuantityId: 'velocity_v',
       requiredQuantityIds: ['distance_d', 'time_t'],
-      isValid: (v) =>
+      isValid: (v, userIds) =>
           v['time_t']! != 0 &&
           (v['accel_a'] ?? 0) == 0 &&
           (v['initialVelocity_v0'] ?? 0) == 0 &&
-          !v.containsKey('radius_r'),
+          !userIds.contains('radius_r'),
       calculate: (v) => v['distance_d']! / v['time_t']!,
     ),
     Formula(
@@ -47,11 +47,11 @@ class StandardFormulas {
       latex: 't = d / v',
       targetQuantityId: 'time_t',
       requiredQuantityIds: ['distance_d', 'velocity_v'],
-      isValid: (v) =>
+      isValid: (v, userIds) =>
           v['velocity_v']! != 0 &&
           (v['accel_a'] ?? 0) == 0 &&
           (v['initialVelocity_v0'] ?? 0) == 0 &&
-          !v.containsKey('radius_r'),
+          !userIds.contains('radius_r'),
       calculate: (v) => v['distance_d']! / v['velocity_v']!,
     ),
 
@@ -67,8 +67,8 @@ class StandardFormulas {
       requiredQuantityIds: ['accel_a', 'time_t'],
       // İlk hız biliniyorsa v = v0 + a·t formülü devralır; yarıçap varsa
       // (dairesel hareket) doğrusal ivme kısayolu kullanılmaz
-      isValid: (v) =>
-          (v['initialVelocity_v0'] ?? 0) == 0 && !v.containsKey('radius_r'),
+      isValid: (v, userIds) =>
+          (v['initialVelocity_v0'] ?? 0) == 0 && !userIds.contains('radius_r'),
       calculate: (v) => v['accel_a']! * v['time_t']!,
     ),
     Formula(
@@ -78,10 +78,10 @@ class StandardFormulas {
       latex: 'a = v / t',
       targetQuantityId: 'accel_a',
       requiredQuantityIds: ['velocity_v', 'time_t'],
-      isValid: (v) =>
+      isValid: (v, userIds) =>
           v['time_t']! != 0 &&
           (v['initialVelocity_v0'] ?? 0) == 0 &&
-          !v.containsKey('radius_r'),
+          !userIds.contains('radius_r'),
       calculate: (v) => v['velocity_v']! / v['time_t']!,
     ),
     Formula(
@@ -93,10 +93,10 @@ class StandardFormulas {
       requiredQuantityIds: ['velocity_v', 'accel_a'],
       // Yol (d) biliniyorsa önce zamansız denklem v0'ı belirlemelidir;
       // aksi halde v0=0 varsayımı verilen yol ile çelişebilir
-      isValid: (v) =>
+      isValid: (v, userIds) =>
           v['accel_a']! != 0 &&
           (v['initialVelocity_v0'] ?? 0) == 0 &&
-          !v.containsKey('radius_r') &&
+          !userIds.contains('radius_r') &&
           !v.containsKey('distance_d'),
       calculate: (v) => v['velocity_v']! / v['accel_a']!,
     ),
@@ -120,7 +120,7 @@ class StandardFormulas {
       latex: 'm = F / a',
       targetQuantityId: 'mass_m',
       requiredQuantityIds: ['force_F', 'accel_a'],
-      isValid: (v) => v['accel_a']! != 0,
+      isValid: (v, userIds) => v['accel_a']! != 0,
       calculate: (v) => v['force_F']! / v['accel_a']!,
     ),
     Formula(
@@ -130,7 +130,7 @@ class StandardFormulas {
       latex: 'a = F / m',
       targetQuantityId: 'accel_a',
       requiredQuantityIds: ['force_F', 'mass_m'],
-      isValid: (v) => v['mass_m']! != 0,
+      isValid: (v, userIds) => v['mass_m']! != 0,
       calculate: (v) => v['force_F']! / v['mass_m']!,
     ),
 
@@ -153,7 +153,7 @@ class StandardFormulas {
       latex: 'm = W / g',
       targetQuantityId: 'mass_m',
       requiredQuantityIds: ['weight_W', 'gravity_g'],
-      isValid: (v) => v['gravity_g']! != 0,
+      isValid: (v, userIds) => v['gravity_g']! != 0,
       calculate: (v) => v['weight_W']! / v['gravity_g']!,
     ),
     Formula(
@@ -163,7 +163,7 @@ class StandardFormulas {
       latex: 'g = W / m',
       targetQuantityId: 'gravity_g',
       requiredQuantityIds: ['weight_W', 'mass_m'],
-      isValid: (v) => v['mass_m']! != 0,
+      isValid: (v, userIds) => v['mass_m']! != 0,
       calculate: (v) => v['weight_W']! / v['mass_m']!,
     ),
 
@@ -186,7 +186,7 @@ class StandardFormulas {
       latex: 'F = W / d',
       targetQuantityId: 'force_F',
       requiredQuantityIds: ['work_W', 'distance_d'],
-      isValid: (v) => v['distance_d']! != 0,
+      isValid: (v, userIds) => v['distance_d']! != 0,
       calculate: (v) => v['work_W']! / v['distance_d']!,
     ),
     Formula(
@@ -196,7 +196,7 @@ class StandardFormulas {
       latex: 'd = W / F',
       targetQuantityId: 'distance_d',
       requiredQuantityIds: ['work_W', 'force_F'],
-      isValid: (v) => v['force_F']! != 0,
+      isValid: (v, userIds) => v['force_F']! != 0,
       calculate: (v) => v['work_W']! / v['force_F']!,
     ),
 
@@ -219,7 +219,7 @@ class StandardFormulas {
       latex: 'v = \\sqrt{\\frac{2 E_k}{m}}',
       targetQuantityId: 'velocity_v',
       requiredQuantityIds: ['energy_Ek', 'mass_m'],
-      isValid: (v) => v['mass_m']! > 0 && (2 * v['energy_Ek']! / v['mass_m']!) >= 0,
+      isValid: (v, userIds) => v['mass_m']! > 0 && (2 * v['energy_Ek']! / v['mass_m']!) >= 0,
       calculate: (v) => math.sqrt((2 * v['energy_Ek']!) / v['mass_m']!),
     ),
     Formula(
@@ -229,7 +229,7 @@ class StandardFormulas {
       latex: 'm = \\frac{2 E_k}{v^2}',
       targetQuantityId: 'mass_m',
       requiredQuantityIds: ['energy_Ek', 'velocity_v'],
-      isValid: (v) => v['velocity_v']! != 0,
+      isValid: (v, userIds) => v['velocity_v']! != 0,
       calculate: (v) => (2 * v['energy_Ek']!) / math.pow(v['velocity_v']!, 2),
     ),
 
@@ -252,7 +252,7 @@ class StandardFormulas {
       latex: 'd = E_p / (m \\cdot g)',
       targetQuantityId: 'distance_d',
       requiredQuantityIds: ['energy_Ep', 'mass_m', 'gravity_g'],
-      isValid: (v) => (v['mass_m']! * v['gravity_g']!) != 0,
+      isValid: (v, userIds) => (v['mass_m']! * v['gravity_g']!) != 0,
       calculate: (v) => v['energy_Ep']! / (v['mass_m']! * v['gravity_g']!),
     ),
     Formula(
@@ -262,7 +262,7 @@ class StandardFormulas {
       latex: 'm = E_p / (g \\cdot d)',
       targetQuantityId: 'mass_m',
       requiredQuantityIds: ['energy_Ep', 'gravity_g', 'distance_d'],
-      isValid: (v) => (v['gravity_g']! * v['distance_d']!) != 0,
+      isValid: (v, userIds) => (v['gravity_g']! * v['distance_d']!) != 0,
       calculate: (v) => v['energy_Ep']! / (v['gravity_g']! * v['distance_d']!),
     ),
 
@@ -276,7 +276,7 @@ class StandardFormulas {
       latex: 'P = W / t',
       targetQuantityId: 'power_P',
       requiredQuantityIds: ['work_W', 'time_t'],
-      isValid: (v) => v['time_t']! != 0,
+      isValid: (v, userIds) => v['time_t']! != 0,
       calculate: (v) => v['work_W']! / v['time_t']!,
     ),
     Formula(
@@ -295,7 +295,7 @@ class StandardFormulas {
       latex: 't = W / P',
       targetQuantityId: 'time_t',
       requiredQuantityIds: ['work_W', 'power_P'],
-      isValid: (v) => v['power_P']! != 0,
+      isValid: (v, userIds) => v['power_P']! != 0,
       calculate: (v) => v['work_W']! / v['power_P']!,
     ),
 
@@ -309,7 +309,7 @@ class StandardFormulas {
       latex: 'P = F / A',
       targetQuantityId: 'pressure_P',
       requiredQuantityIds: ['force_F', 'area_A'],
-      isValid: (v) => v['area_A']! != 0,
+      isValid: (v, userIds) => v['area_A']! != 0,
       calculate: (v) => v['force_F']! / v['area_A']!,
     ),
     Formula(
@@ -328,7 +328,7 @@ class StandardFormulas {
       latex: 'A = F / P',
       targetQuantityId: 'area_A',
       requiredQuantityIds: ['force_F', 'pressure_P'],
-      isValid: (v) => v['pressure_P']! != 0,
+      isValid: (v, userIds) => v['pressure_P']! != 0,
       calculate: (v) => v['force_F']! / v['pressure_P']!,
     ),
 
@@ -351,7 +351,7 @@ class StandardFormulas {
       latex: 'v = p / m',
       targetQuantityId: 'velocity_v',
       requiredQuantityIds: ['momentum_p', 'mass_m'],
-      isValid: (v) => v['mass_m']! != 0,
+      isValid: (v, userIds) => v['mass_m']! != 0,
       calculate: (v) => v['momentum_p']! / v['mass_m']!,
     ),
     Formula(
@@ -361,7 +361,7 @@ class StandardFormulas {
       latex: 'm = p / v',
       targetQuantityId: 'mass_m',
       requiredQuantityIds: ['momentum_p', 'velocity_v'],
-      isValid: (v) => v['velocity_v']! != 0,
+      isValid: (v, userIds) => v['velocity_v']! != 0,
       calculate: (v) => v['momentum_p']! / v['velocity_v']!,
     ),
 
@@ -377,6 +377,8 @@ class StandardFormulas {
       latex: 'I = F \\cdot \\Delta t',
       targetQuantityId: 'impulse_I',
       requiredQuantityIds: ['force_F', 'time_t'],
+      // Kuvvetin yönü sabitken geçerlidir; dairesel harekette kullanılmaz
+      isValid: (v, userIds) => !userIds.contains('radius_r'),
       calculate: (v) => v['force_F']! * v['time_t']!,
     ),
     Formula(
@@ -388,7 +390,7 @@ class StandardFormulas {
       latex: 'F = I / \\Delta t',
       targetQuantityId: 'force_F',
       requiredQuantityIds: ['impulse_I', 'time_t'],
-      isValid: (v) => v['time_t']! != 0,
+      isValid: (v, userIds) => v['time_t']! != 0,
       calculate: (v) => v['impulse_I']! / v['time_t']!,
     ),
     Formula(
@@ -400,7 +402,7 @@ class StandardFormulas {
       latex: '\\Delta t = I / F',
       targetQuantityId: 'time_t',
       requiredQuantityIds: ['impulse_I', 'force_F'],
-      isValid: (v) => v['force_F']! != 0,
+      isValid: (v, userIds) => v['force_F']! != 0,
       calculate: (v) => v['impulse_I']! / v['force_F']!,
     ),
 
@@ -414,7 +416,7 @@ class StandardFormulas {
       latex: '\\rho = m / V',
       targetQuantityId: 'density_rho',
       requiredQuantityIds: ['mass_m', 'volume_V'],
-      isValid: (v) => v['volume_V']! != 0,
+      isValid: (v, userIds) => v['volume_V']! != 0,
       calculate: (v) => v['mass_m']! / v['volume_V']!,
     ),
     Formula(
@@ -433,7 +435,7 @@ class StandardFormulas {
       latex: 'V = m / \\rho',
       targetQuantityId: 'volume_V',
       requiredQuantityIds: ['mass_m', 'density_rho'],
-      isValid: (v) => v['density_rho']! != 0,
+      isValid: (v, userIds) => v['density_rho']! != 0,
       calculate: (v) => v['mass_m']! / v['density_rho']!,
     ),
 
@@ -456,7 +458,7 @@ class StandardFormulas {
       latex: 'I = V / R',
       targetQuantityId: 'current_I',
       requiredQuantityIds: ['voltage_V', 'resistance_R'],
-      isValid: (v) => v['resistance_R']! != 0,
+      isValid: (v, userIds) => v['resistance_R']! != 0,
       calculate: (v) => v['voltage_V']! / v['resistance_R']!,
     ),
     Formula(
@@ -466,7 +468,7 @@ class StandardFormulas {
       latex: 'R = V / I',
       targetQuantityId: 'resistance_R',
       requiredQuantityIds: ['voltage_V', 'current_I'],
-      isValid: (v) => v['current_I']! != 0,
+      isValid: (v, userIds) => v['current_I']! != 0,
       calculate: (v) => v['voltage_V']! / v['current_I']!,
     ),
 
@@ -489,7 +491,7 @@ class StandardFormulas {
       latex: 'V = P / I',
       targetQuantityId: 'voltage_V',
       requiredQuantityIds: ['power_P', 'current_I'],
-      isValid: (v) => v['current_I']! != 0,
+      isValid: (v, userIds) => v['current_I']! != 0,
       calculate: (v) => v['power_P']! / v['current_I']!,
     ),
     Formula(
@@ -499,7 +501,7 @@ class StandardFormulas {
       latex: 'I = P / V',
       targetQuantityId: 'current_I',
       requiredQuantityIds: ['power_P', 'voltage_V'],
-      isValid: (v) => v['voltage_V']! != 0,
+      isValid: (v, userIds) => v['voltage_V']! != 0,
       calculate: (v) => v['power_P']! / v['voltage_V']!,
     ),
 
@@ -522,7 +524,7 @@ class StandardFormulas {
       latex: 'I = q / t',
       targetQuantityId: 'current_I',
       requiredQuantityIds: ['charge_q', 'time_t'],
-      isValid: (v) => v['time_t']! != 0,
+      isValid: (v, userIds) => v['time_t']! != 0,
       calculate: (v) => v['charge_q']! / v['time_t']!,
     ),
     Formula(
@@ -532,7 +534,7 @@ class StandardFormulas {
       latex: 't = q / I',
       targetQuantityId: 'time_t',
       requiredQuantityIds: ['charge_q', 'current_I'],
-      isValid: (v) => v['current_I']! != 0,
+      isValid: (v, userIds) => v['current_I']! != 0,
       calculate: (v) => v['charge_q']! / v['current_I']!,
     ),
 
@@ -548,6 +550,7 @@ class StandardFormulas {
       latex: 'v = v_0 + a \\cdot t',
       targetQuantityId: 'velocity_v',
       requiredQuantityIds: ['initialVelocity_v0', 'accel_a', 'time_t'],
+      isValid: (v, userIds) => !userIds.contains('radius_r'),
       calculate: (v) =>
           v['initialVelocity_v0']! + v['accel_a']! * v['time_t']!,
     ),
@@ -560,6 +563,7 @@ class StandardFormulas {
       latex: 'v_0 = v - a \\cdot t',
       targetQuantityId: 'initialVelocity_v0',
       requiredQuantityIds: ['velocity_v', 'accel_a', 'time_t'],
+      isValid: (v, userIds) => !userIds.contains('radius_r'),
       calculate: (v) => v['velocity_v']! - v['accel_a']! * v['time_t']!,
     ),
     Formula(
@@ -571,7 +575,8 @@ class StandardFormulas {
       latex: 't = (v - v_0) / a',
       targetQuantityId: 'time_t',
       requiredQuantityIds: ['velocity_v', 'initialVelocity_v0', 'accel_a'],
-      isValid: (v) => v['accel_a']! != 0,
+      isValid: (v, userIds) => !userIds.contains('radius_r') &&
+          (v['accel_a']! != 0),
       calculate: (v) =>
           (v['velocity_v']! - v['initialVelocity_v0']!) / v['accel_a']!,
     ),
@@ -584,7 +589,8 @@ class StandardFormulas {
       latex: 'a = (v - v_0) / t',
       targetQuantityId: 'accel_a',
       requiredQuantityIds: ['velocity_v', 'initialVelocity_v0', 'time_t'],
-      isValid: (v) => v['time_t']! != 0,
+      isValid: (v, userIds) => !userIds.contains('radius_r') &&
+          (v['time_t']! != 0),
       calculate: (v) =>
           (v['velocity_v']! - v['initialVelocity_v0']!) / v['time_t']!,
     ),
@@ -597,6 +603,7 @@ class StandardFormulas {
       latex: 'd = v_0 \\cdot t + \\frac{1}{2} a \\cdot t^2',
       targetQuantityId: 'distance_d',
       requiredQuantityIds: ['initialVelocity_v0', 'accel_a', 'time_t'],
+      isValid: (v, userIds) => !userIds.contains('radius_r'),
       calculate: (v) =>
           v['initialVelocity_v0']! * v['time_t']! +
           0.5 * v['accel_a']! * math.pow(v['time_t']!, 2),
@@ -610,7 +617,8 @@ class StandardFormulas {
       latex: 'v = \\sqrt{v_0^2 + 2 a d}',
       targetQuantityId: 'velocity_v',
       requiredQuantityIds: ['initialVelocity_v0', 'accel_a', 'distance_d'],
-      isValid: (v) =>
+      isValid: (v, userIds) =>
+          !userIds.contains('radius_r') &&
           (math.pow(v['initialVelocity_v0']!, 2) +
                   2 * v['accel_a']! * v['distance_d']!) >=
               0,
@@ -627,7 +635,8 @@ class StandardFormulas {
       latex: 'v_0 = \\sqrt{v^2 - 2 a d}',
       targetQuantityId: 'initialVelocity_v0',
       requiredQuantityIds: ['velocity_v', 'accel_a', 'distance_d'],
-      isValid: (v) =>
+      isValid: (v, userIds) =>
+          !userIds.contains('radius_r') &&
           (math.pow(v['velocity_v']!, 2) -
                   2 * v['accel_a']! * v['distance_d']!) >=
               0,
@@ -644,7 +653,8 @@ class StandardFormulas {
       latex: 'a = (v^2 - v_0^2) / (2d)',
       targetQuantityId: 'accel_a',
       requiredQuantityIds: ['velocity_v', 'initialVelocity_v0', 'distance_d'],
-      isValid: (v) => v['distance_d']! != 0,
+      isValid: (v, userIds) => !userIds.contains('radius_r') &&
+          (v['distance_d']! != 0),
       calculate: (v) =>
           (math.pow(v['velocity_v']!, 2) -
               math.pow(v['initialVelocity_v0']!, 2)) /
@@ -659,7 +669,8 @@ class StandardFormulas {
       latex: 'd = (v^2 - v_0^2) / (2a)',
       targetQuantityId: 'distance_d',
       requiredQuantityIds: ['velocity_v', 'initialVelocity_v0', 'accel_a'],
-      isValid: (v) => v['accel_a']! != 0,
+      isValid: (v, userIds) => !userIds.contains('radius_r') &&
+          (v['accel_a']! != 0),
       calculate: (v) =>
           (math.pow(v['velocity_v']!, 2) -
               math.pow(v['initialVelocity_v0']!, 2)) /
@@ -689,7 +700,7 @@ class StandardFormulas {
       latex: 'k = F / x',
       targetQuantityId: 'springConstant_k',
       requiredQuantityIds: ['force_F', 'springExtension_x'],
-      isValid: (v) => v['springExtension_x']! != 0,
+      isValid: (v, userIds) => v['springExtension_x']! != 0,
       calculate: (v) => v['force_F']! / v['springExtension_x']!,
     ),
     Formula(
@@ -701,7 +712,7 @@ class StandardFormulas {
       latex: 'x = F / k',
       targetQuantityId: 'springExtension_x',
       requiredQuantityIds: ['force_F', 'springConstant_k'],
-      isValid: (v) => v['springConstant_k']! != 0,
+      isValid: (v, userIds) => v['springConstant_k']! != 0,
       calculate: (v) => v['force_F']! / v['springConstant_k']!,
     ),
 
@@ -717,7 +728,7 @@ class StandardFormulas {
       latex: 'a = v^2 / r',
       targetQuantityId: 'accel_a',
       requiredQuantityIds: ['velocity_v', 'radius_r'],
-      isValid: (v) => v['radius_r']! != 0,
+      isValid: (v, userIds) => v['radius_r']! != 0,
       calculate: (v) => math.pow(v['velocity_v']!, 2) / v['radius_r']!,
     ),
     Formula(
@@ -729,7 +740,7 @@ class StandardFormulas {
       latex: 'v = \\sqrt{a \\cdot r}',
       targetQuantityId: 'velocity_v',
       requiredQuantityIds: ['accel_a', 'radius_r'],
-      isValid: (v) => (v['accel_a']! * v['radius_r']!) >= 0,
+      isValid: (v, userIds) => (v['accel_a']! * v['radius_r']!) >= 0,
       calculate: (v) => math.sqrt(v['accel_a']! * v['radius_r']!),
     ),
     Formula(
@@ -741,7 +752,7 @@ class StandardFormulas {
       latex: 'r = v^2 / a',
       targetQuantityId: 'radius_r',
       requiredQuantityIds: ['velocity_v', 'accel_a'],
-      isValid: (v) => v['accel_a']! != 0,
+      isValid: (v, userIds) => v['accel_a']! != 0,
       calculate: (v) => math.pow(v['velocity_v']!, 2) / v['accel_a']!,
     ),
     Formula(
@@ -753,7 +764,7 @@ class StandardFormulas {
       latex: 'F = \\frac{m v^2}{r}',
       targetQuantityId: 'force_F',
       requiredQuantityIds: ['mass_m', 'velocity_v', 'radius_r'],
-      isValid: (v) => v['radius_r']! != 0,
+      isValid: (v, userIds) => v['radius_r']! != 0,
       calculate: (v) =>
           v['mass_m']! * math.pow(v['velocity_v']!, 2) / v['radius_r']!,
     ),
@@ -781,7 +792,7 @@ class StandardFormulas {
       latex: '\\mu = F_f / N',
       targetQuantityId: 'frictionCoefficient_mu',
       requiredQuantityIds: ['frictionForce_Ff', 'normalForce_N'],
-      isValid: (v) => v['normalForce_N']! != 0,
+      isValid: (v, userIds) => v['normalForce_N']! != 0,
       calculate: (v) => v['frictionForce_Ff']! / v['normalForce_N']!,
     ),
     Formula(
@@ -793,7 +804,7 @@ class StandardFormulas {
       latex: 'N = F_f / \\mu',
       targetQuantityId: 'normalForce_N',
       requiredQuantityIds: ['frictionForce_Ff', 'frictionCoefficient_mu'],
-      isValid: (v) => v['frictionCoefficient_mu']! != 0,
+      isValid: (v, userIds) => v['frictionCoefficient_mu']! != 0,
       calculate: (v) => v['frictionForce_Ff']! / v['frictionCoefficient_mu']!,
     ),
 
@@ -809,7 +820,7 @@ class StandardFormulas {
       latex: 'F = G \\frac{m \\cdot M}{r^2}',
       targetQuantityId: 'force_F',
       requiredQuantityIds: ['mass_m', 'secondMass_M', 'gravDistance_r'],
-      isValid: (v) => v['gravDistance_r']! != 0,
+      isValid: (v, userIds) => v['gravDistance_r']! != 0,
       calculate: (v) =>
           6.674e-11 *
           v['mass_m']! *
@@ -825,7 +836,7 @@ class StandardFormulas {
       latex: 'M = \\frac{F r^2}{G \\cdot m}',
       targetQuantityId: 'secondMass_M',
       requiredQuantityIds: ['force_F', 'gravDistance_r', 'mass_m'],
-      isValid: (v) => v['mass_m']! != 0,
+      isValid: (v, userIds) => v['mass_m']! != 0,
       calculate: (v) =>
           v['force_F']! *
           math.pow(v['gravDistance_r']!, 2) /
@@ -840,7 +851,7 @@ class StandardFormulas {
       latex: 'r = \\sqrt{\\frac{G \\cdot m \\cdot M}{F}}',
       targetQuantityId: 'gravDistance_r',
       requiredQuantityIds: ['mass_m', 'secondMass_M', 'force_F'],
-      isValid: (v) =>
+      isValid: (v, userIds) =>
           v['force_F']! != 0 &&
           (6.674e-11 * v['mass_m']! * v['secondMass_M']! / v['force_F']!) >= 0,
       calculate: (v) => math.sqrt(
@@ -861,6 +872,9 @@ class StandardFormulas {
       latex: 'P = F \\cdot v',
       targetQuantityId: 'instantaneousPower_Pinst',
       requiredQuantityIds: ['force_F', 'velocity_v'],
+      // Kuvvet ile hız aynı yöndeyken geçerlidir; dairesel harekette
+      // (merkezcil kuvvet hıza diktir) kullanılmaz
+      isValid: (v, userIds) => !userIds.contains('radius_r'),
       calculate: (v) => v['force_F']! * v['velocity_v']!,
     ),
     Formula(
@@ -872,7 +886,7 @@ class StandardFormulas {
       latex: 'F = P / v',
       targetQuantityId: 'force_F',
       requiredQuantityIds: ['instantaneousPower_Pinst', 'velocity_v'],
-      isValid: (v) => v['velocity_v']! != 0,
+      isValid: (v, userIds) => v['velocity_v']! != 0,
       calculate: (v) => v['instantaneousPower_Pinst']! / v['velocity_v']!,
     ),
     Formula(
@@ -884,7 +898,7 @@ class StandardFormulas {
       latex: 'v = P / F',
       targetQuantityId: 'velocity_v',
       requiredQuantityIds: ['instantaneousPower_Pinst', 'force_F'],
-      isValid: (v) => v['force_F']! != 0,
+      isValid: (v, userIds) => v['force_F']! != 0,
       calculate: (v) => v['instantaneousPower_Pinst']! / v['force_F']!,
     ),
 
@@ -911,7 +925,7 @@ class StandardFormulas {
       latex: 'P = E / t',
       targetQuantityId: 'power_P',
       requiredQuantityIds: ['electricEnergy_E', 'time_t'],
-      isValid: (v) => v['time_t']! != 0,
+      isValid: (v, userIds) => v['time_t']! != 0,
       calculate: (v) => v['electricEnergy_E']! / v['time_t']!,
     ),
     Formula(
@@ -923,7 +937,7 @@ class StandardFormulas {
       latex: 't = E / P',
       targetQuantityId: 'time_t',
       requiredQuantityIds: ['electricEnergy_E', 'power_P'],
-      isValid: (v) => v['power_P']! != 0,
+      isValid: (v, userIds) => v['power_P']! != 0,
       calculate: (v) => v['electricEnergy_E']! / v['power_P']!,
     ),
     Formula(
@@ -959,7 +973,7 @@ class StandardFormulas {
       latex: 'I = \\sqrt{P / R}',
       targetQuantityId: 'current_I',
       requiredQuantityIds: ['power_P', 'resistance_R'],
-      isValid: (v) =>
+      isValid: (v, userIds) =>
           v['resistance_R']! != 0 &&
           (v['power_P']! / v['resistance_R']!) >= 0,
       calculate: (v) => math.sqrt(v['power_P']! / v['resistance_R']!),
@@ -972,7 +986,7 @@ class StandardFormulas {
       latex: 'R = P / I^2',
       targetQuantityId: 'resistance_R',
       requiredQuantityIds: ['power_P', 'current_I'],
-      isValid: (v) => v['current_I']! != 0,
+      isValid: (v, userIds) => v['current_I']! != 0,
       calculate: (v) => v['power_P']! / math.pow(v['current_I']!, 2),
     ),
     Formula(
@@ -983,7 +997,7 @@ class StandardFormulas {
       latex: 'P = V^2 / R',
       targetQuantityId: 'power_P',
       requiredQuantityIds: ['voltage_V', 'resistance_R'],
-      isValid: (v) => v['resistance_R']! != 0,
+      isValid: (v, userIds) => v['resistance_R']! != 0,
       calculate: (v) => math.pow(v['voltage_V']!, 2) / v['resistance_R']!,
     ),
     Formula(
@@ -994,7 +1008,7 @@ class StandardFormulas {
       latex: 'V = \\sqrt{P \\cdot R}',
       targetQuantityId: 'voltage_V',
       requiredQuantityIds: ['power_P', 'resistance_R'],
-      isValid: (v) => (v['power_P']! * v['resistance_R']!) >= 0,
+      isValid: (v, userIds) => (v['power_P']! * v['resistance_R']!) >= 0,
       calculate: (v) => math.sqrt(v['power_P']! * v['resistance_R']!),
     ),
     Formula(
@@ -1005,7 +1019,7 @@ class StandardFormulas {
       latex: 'R = V^2 / P',
       targetQuantityId: 'resistance_R',
       requiredQuantityIds: ['voltage_V', 'power_P'],
-      isValid: (v) => v['power_P']! != 0,
+      isValid: (v, userIds) => v['power_P']! != 0,
       calculate: (v) => math.pow(v['voltage_V']!, 2) / v['power_P']!,
     ),
 
@@ -1021,7 +1035,7 @@ class StandardFormulas {
       latex: 'C = q / V',
       targetQuantityId: 'capacitance_C',
       requiredQuantityIds: ['charge_q', 'voltage_V'],
-      isValid: (v) => v['voltage_V']! != 0,
+      isValid: (v, userIds) => v['voltage_V']! != 0,
       calculate: (v) => v['charge_q']! / v['voltage_V']!,
     ),
     Formula(
@@ -1044,7 +1058,7 @@ class StandardFormulas {
       latex: 'V = q / C',
       targetQuantityId: 'voltage_V',
       requiredQuantityIds: ['charge_q', 'capacitance_C'],
-      isValid: (v) => v['capacitance_C']! != 0,
+      isValid: (v, userIds) => v['capacitance_C']! != 0,
       calculate: (v) => v['charge_q']! / v['capacitance_C']!,
     ),
     Formula(
@@ -1068,7 +1082,7 @@ class StandardFormulas {
       latex: 'C = \\frac{2E}{V^2}',
       targetQuantityId: 'capacitance_C',
       requiredQuantityIds: ['electricEnergy_E', 'voltage_V'],
-      isValid: (v) => v['voltage_V']! != 0,
+      isValid: (v, userIds) => v['voltage_V']! != 0,
       calculate: (v) =>
           2 * v['electricEnergy_E']! / math.pow(v['voltage_V']!, 2),
     ),
@@ -1081,7 +1095,7 @@ class StandardFormulas {
       latex: 'V = \\sqrt{\\frac{2E}{C}}',
       targetQuantityId: 'voltage_V',
       requiredQuantityIds: ['electricEnergy_E', 'capacitance_C'],
-      isValid: (v) =>
+      isValid: (v, userIds) =>
           v['capacitance_C']! != 0 &&
           (2 * v['electricEnergy_E']! / v['capacitance_C']!) >= 0,
       calculate: (v) =>
@@ -1100,7 +1114,7 @@ class StandardFormulas {
       latex: 'E = F / q',
       targetQuantityId: 'electricField_E',
       requiredQuantityIds: ['force_F', 'charge_q'],
-      isValid: (v) => v['charge_q']! != 0,
+      isValid: (v, userIds) => v['charge_q']! != 0,
       calculate: (v) => v['force_F']! / v['charge_q']!,
     ),
     Formula(
@@ -1123,7 +1137,7 @@ class StandardFormulas {
       latex: 'q = F / E',
       targetQuantityId: 'charge_q',
       requiredQuantityIds: ['force_F', 'electricField_E'],
-      isValid: (v) => v['electricField_E']! != 0,
+      isValid: (v, userIds) => v['electricField_E']! != 0,
       calculate: (v) => v['force_F']! / v['electricField_E']!,
     ),
     Formula(
@@ -1135,7 +1149,7 @@ class StandardFormulas {
       latex: 'E = V / d',
       targetQuantityId: 'electricField_E',
       requiredQuantityIds: ['voltage_V', 'distance_d'],
-      isValid: (v) => v['distance_d']! != 0,
+      isValid: (v, userIds) => v['distance_d']! != 0,
       calculate: (v) => v['voltage_V']! / v['distance_d']!,
     ),
 
@@ -1151,7 +1165,7 @@ class StandardFormulas {
       latex: 'F = k_e \\frac{q \\cdot Q}{r^2}',
       targetQuantityId: 'force_F',
       requiredQuantityIds: ['charge_q', 'secondCharge_Q2', 'chargeDistance_r'],
-      isValid: (v) => v['chargeDistance_r']! != 0,
+      isValid: (v, userIds) => v['chargeDistance_r']! != 0,
       calculate: (v) =>
           8.9875517923e9 *
           v['charge_q']! *
@@ -1167,7 +1181,7 @@ class StandardFormulas {
       latex: 'Q = \\frac{F r^2}{k_e \\cdot q}',
       targetQuantityId: 'secondCharge_Q2',
       requiredQuantityIds: ['force_F', 'chargeDistance_r', 'charge_q'],
-      isValid: (v) => v['charge_q']! != 0,
+      isValid: (v, userIds) => v['charge_q']! != 0,
       calculate: (v) =>
           v['force_F']! *
           math.pow(v['chargeDistance_r']!, 2) /
@@ -1182,7 +1196,7 @@ class StandardFormulas {
       latex: 'r = \\sqrt{\\frac{k_e \\cdot q \\cdot Q}{F}}',
       targetQuantityId: 'chargeDistance_r',
       requiredQuantityIds: ['charge_q', 'secondCharge_Q2', 'force_F'],
-      isValid: (v) =>
+      isValid: (v, userIds) =>
           v['force_F']! != 0 &&
           (8.9875517923e9 *
                   v['charge_q']! *
@@ -1219,7 +1233,7 @@ class StandardFormulas {
       latex: 'B = F / (I \\cdot L)',
       targetQuantityId: 'magneticField_B',
       requiredQuantityIds: ['force_F', 'current_I', 'distance_d'],
-      isValid: (v) => (v['current_I']! * v['distance_d']!) != 0,
+      isValid: (v, userIds) => (v['current_I']! * v['distance_d']!) != 0,
       calculate: (v) => v['force_F']! / (v['current_I']! * v['distance_d']!),
     ),
     Formula(
@@ -1231,7 +1245,7 @@ class StandardFormulas {
       latex: 'I = F / (B \\cdot L)',
       targetQuantityId: 'current_I',
       requiredQuantityIds: ['force_F', 'magneticField_B', 'distance_d'],
-      isValid: (v) => (v['magneticField_B']! * v['distance_d']!) != 0,
+      isValid: (v, userIds) => (v['magneticField_B']! * v['distance_d']!) != 0,
       calculate: (v) =>
           v['force_F']! / (v['magneticField_B']! * v['distance_d']!),
     ),
@@ -1244,7 +1258,7 @@ class StandardFormulas {
       latex: 'L = F / (B \\cdot I)',
       targetQuantityId: 'distance_d',
       requiredQuantityIds: ['force_F', 'magneticField_B', 'current_I'],
-      isValid: (v) => (v['magneticField_B']! * v['current_I']!) != 0,
+      isValid: (v, userIds) => (v['magneticField_B']! * v['current_I']!) != 0,
       calculate: (v) =>
           v['force_F']! / (v['magneticField_B']! * v['current_I']!),
     ),
@@ -1269,7 +1283,7 @@ class StandardFormulas {
       latex: 'v = F / (q \\cdot B)',
       targetQuantityId: 'velocity_v',
       requiredQuantityIds: ['force_F', 'charge_q', 'magneticField_B'],
-      isValid: (v) => (v['charge_q']! * v['magneticField_B']!) != 0,
+      isValid: (v, userIds) => (v['charge_q']! * v['magneticField_B']!) != 0,
       calculate: (v) =>
           v['force_F']! / (v['charge_q']! * v['magneticField_B']!),
     ),
@@ -1282,7 +1296,7 @@ class StandardFormulas {
       latex: 'B = F / (q \\cdot v)',
       targetQuantityId: 'magneticField_B',
       requiredQuantityIds: ['force_F', 'charge_q', 'velocity_v'],
-      isValid: (v) => (v['charge_q']! * v['velocity_v']!) != 0,
+      isValid: (v, userIds) => (v['charge_q']! * v['velocity_v']!) != 0,
       calculate: (v) =>
           v['force_F']! / (v['charge_q']! * v['velocity_v']!),
     ),
@@ -1295,7 +1309,7 @@ class StandardFormulas {
       latex: 'q = F / (v \\cdot B)',
       targetQuantityId: 'charge_q',
       requiredQuantityIds: ['force_F', 'velocity_v', 'magneticField_B'],
-      isValid: (v) => (v['velocity_v']! * v['magneticField_B']!) != 0,
+      isValid: (v, userIds) => (v['velocity_v']! * v['magneticField_B']!) != 0,
       calculate: (v) =>
           v['force_F']! / (v['velocity_v']! * v['magneticField_B']!),
     ),
@@ -1312,7 +1326,7 @@ class StandardFormulas {
       latex: 'R = \\rho \\frac{L}{A}',
       targetQuantityId: 'resistance_R',
       requiredQuantityIds: ['resistivity_rho_e', 'distance_d', 'area_A'],
-      isValid: (v) => v['area_A']! != 0,
+      isValid: (v, userIds) => v['area_A']! != 0,
       calculate: (v) =>
           v['resistivity_rho_e']! * v['distance_d']! / v['area_A']!,
     ),
@@ -1325,7 +1339,7 @@ class StandardFormulas {
       latex: '\\rho = \\frac{R \\cdot A}{L}',
       targetQuantityId: 'resistivity_rho_e',
       requiredQuantityIds: ['resistance_R', 'area_A', 'distance_d'],
-      isValid: (v) => v['distance_d']! != 0,
+      isValid: (v, userIds) => v['distance_d']! != 0,
       calculate: (v) =>
           v['resistance_R']! * v['area_A']! / v['distance_d']!,
     ),
@@ -1338,7 +1352,7 @@ class StandardFormulas {
       latex: 'L = \\frac{R \\cdot A}{\\rho}',
       targetQuantityId: 'distance_d',
       requiredQuantityIds: ['resistance_R', 'area_A', 'resistivity_rho_e'],
-      isValid: (v) => v['resistivity_rho_e']! != 0,
+      isValid: (v, userIds) => v['resistivity_rho_e']! != 0,
       calculate: (v) =>
           v['resistance_R']! * v['area_A']! / v['resistivity_rho_e']!,
     ),
@@ -1351,7 +1365,7 @@ class StandardFormulas {
       latex: 'A = \\frac{\\rho \\cdot L}{R}',
       targetQuantityId: 'area_A',
       requiredQuantityIds: ['resistivity_rho_e', 'distance_d', 'resistance_R'],
-      isValid: (v) => v['resistance_R']! != 0,
+      isValid: (v, userIds) => v['resistance_R']! != 0,
       calculate: (v) =>
           v['resistivity_rho_e']! * v['distance_d']! / v['resistance_R']!,
     ),
@@ -1380,7 +1394,7 @@ class StandardFormulas {
       latex: 'm = Q / (c \\cdot \\Delta T)',
       targetQuantityId: 'mass_m',
       requiredQuantityIds: ['heat_Q', 'specificHeat_c', 'tempChange_dT'],
-      isValid: (v) => (v['specificHeat_c']! * v['tempChange_dT']!) != 0,
+      isValid: (v, userIds) => (v['specificHeat_c']! * v['tempChange_dT']!) != 0,
       calculate: (v) =>
           v['heat_Q']! / (v['specificHeat_c']! * v['tempChange_dT']!),
     ),
@@ -1393,7 +1407,7 @@ class StandardFormulas {
       latex: 'c = Q / (m \\cdot \\Delta T)',
       targetQuantityId: 'specificHeat_c',
       requiredQuantityIds: ['heat_Q', 'mass_m', 'tempChange_dT'],
-      isValid: (v) => (v['mass_m']! * v['tempChange_dT']!) != 0,
+      isValid: (v, userIds) => (v['mass_m']! * v['tempChange_dT']!) != 0,
       calculate: (v) =>
           v['heat_Q']! / (v['mass_m']! * v['tempChange_dT']!),
     ),
@@ -1406,7 +1420,7 @@ class StandardFormulas {
       latex: '\\Delta T = Q / (m \\cdot c)',
       targetQuantityId: 'tempChange_dT',
       requiredQuantityIds: ['heat_Q', 'mass_m', 'specificHeat_c'],
-      isValid: (v) => (v['mass_m']! * v['specificHeat_c']!) != 0,
+      isValid: (v, userIds) => (v['mass_m']! * v['specificHeat_c']!) != 0,
       calculate: (v) =>
           v['heat_Q']! / (v['mass_m']! * v['specificHeat_c']!),
     ),
@@ -1434,7 +1448,7 @@ class StandardFormulas {
       latex: 'm = Q / L',
       targetQuantityId: 'mass_m',
       requiredQuantityIds: ['heat_Q', 'latentHeat_L'],
-      isValid: (v) => v['latentHeat_L']! != 0,
+      isValid: (v, userIds) => v['latentHeat_L']! != 0,
       calculate: (v) => v['heat_Q']! / v['latentHeat_L']!,
     ),
     Formula(
@@ -1446,7 +1460,7 @@ class StandardFormulas {
       latex: 'L = Q / m',
       targetQuantityId: 'latentHeat_L',
       requiredQuantityIds: ['heat_Q', 'mass_m'],
-      isValid: (v) => v['mass_m']! != 0,
+      isValid: (v, userIds) => v['mass_m']! != 0,
       calculate: (v) => v['heat_Q']! / v['mass_m']!,
     ),
 
@@ -1462,7 +1476,7 @@ class StandardFormulas {
       latex: 'P = \\frac{n \\cdot R \\cdot T}{V}',
       targetQuantityId: 'pressure_P',
       requiredQuantityIds: ['moles_n', 'temperature_T', 'volume_V'],
-      isValid: (v) => v['volume_V']! != 0,
+      isValid: (v, userIds) => v['volume_V']! != 0,
       calculate: (v) =>
           v['moles_n']! * 8.314462618 * v['temperature_T']! / v['volume_V']!,
     ),
@@ -1475,7 +1489,7 @@ class StandardFormulas {
       latex: 'V = \\frac{n \\cdot R \\cdot T}{P}',
       targetQuantityId: 'volume_V',
       requiredQuantityIds: ['moles_n', 'temperature_T', 'pressure_P'],
-      isValid: (v) => v['pressure_P']! != 0,
+      isValid: (v, userIds) => v['pressure_P']! != 0,
       calculate: (v) =>
           v['moles_n']! * 8.314462618 * v['temperature_T']! / v['pressure_P']!,
     ),
@@ -1488,7 +1502,7 @@ class StandardFormulas {
       latex: 'n = \\frac{P \\cdot V}{R \\cdot T}',
       targetQuantityId: 'moles_n',
       requiredQuantityIds: ['pressure_P', 'volume_V', 'temperature_T'],
-      isValid: (v) => v['temperature_T']! != 0,
+      isValid: (v, userIds) => v['temperature_T']! != 0,
       calculate: (v) =>
           v['pressure_P']! * v['volume_V']! / (8.314462618 * v['temperature_T']!),
     ),
@@ -1501,7 +1515,7 @@ class StandardFormulas {
       latex: 'T = \\frac{P \\cdot V}{n \\cdot R}',
       targetQuantityId: 'temperature_T',
       requiredQuantityIds: ['pressure_P', 'volume_V', 'moles_n'],
-      isValid: (v) => v['moles_n']! != 0,
+      isValid: (v, userIds) => v['moles_n']! != 0,
       calculate: (v) =>
           v['pressure_P']! * v['volume_V']! / (v['moles_n']! * 8.314462618),
     ),
@@ -1518,7 +1532,7 @@ class StandardFormulas {
       latex: '\\eta = W / Q',
       targetQuantityId: 'efficiency_eta',
       requiredQuantityIds: ['work_W', 'heat_Q'],
-      isValid: (v) => v['heat_Q']! != 0,
+      isValid: (v, userIds) => v['heat_Q']! != 0,
       calculate: (v) => v['work_W']! / v['heat_Q']!,
     ),
     Formula(
@@ -1541,7 +1555,7 @@ class StandardFormulas {
       latex: 'Q = W / \\eta',
       targetQuantityId: 'heat_Q',
       requiredQuantityIds: ['work_W', 'efficiency_eta'],
-      isValid: (v) => v['efficiency_eta']! != 0,
+      isValid: (v, userIds) => v['efficiency_eta']! != 0,
       calculate: (v) => v['work_W']! / v['efficiency_eta']!,
     ),
 
@@ -1570,7 +1584,7 @@ class StandardFormulas {
       latex: '\\lambda = v / f',
       targetQuantityId: 'wavelength_lambda',
       requiredQuantityIds: ['waveSpeed_v', 'frequency_f'],
-      isValid: (v) => v['frequency_f']! != 0,
+      isValid: (v, userIds) => v['frequency_f']! != 0,
       calculate: (v) => v['waveSpeed_v']! / v['frequency_f']!,
     ),
     Formula(
@@ -1582,7 +1596,7 @@ class StandardFormulas {
       latex: 'f = v / \\lambda',
       targetQuantityId: 'frequency_f',
       requiredQuantityIds: ['waveSpeed_v', 'wavelength_lambda'],
-      isValid: (v) => v['wavelength_lambda']! != 0,
+      isValid: (v, userIds) => v['wavelength_lambda']! != 0,
       calculate: (v) => v['waveSpeed_v']! / v['wavelength_lambda']!,
     ),
 
@@ -1598,7 +1612,7 @@ class StandardFormulas {
       latex: 'f = 1 / T',
       targetQuantityId: 'frequency_f',
       requiredQuantityIds: ['period_T'],
-      isValid: (v) => v['period_T']! != 0,
+      isValid: (v, userIds) => v['period_T']! != 0,
       calculate: (v) => 1.0 / v['period_T']!,
     ),
     Formula(
@@ -1610,7 +1624,7 @@ class StandardFormulas {
       latex: 'T = 1 / f',
       targetQuantityId: 'period_T',
       requiredQuantityIds: ['frequency_f'],
-      isValid: (v) => v['frequency_f']! != 0,
+      isValid: (v, userIds) => v['frequency_f']! != 0,
       calculate: (v) => 1.0 / v['frequency_f']!,
     ),
 
@@ -1629,7 +1643,7 @@ class StandardFormulas {
       latex: 'n = c_0 / v',
       targetQuantityId: 'refractiveIndex_n',
       requiredQuantityIds: ['lightSpeed_v'],
-      isValid: (v) => v['lightSpeed_v']! != 0,
+      isValid: (v, userIds) => v['lightSpeed_v']! != 0,
       calculate: (v) => 299792458.0 / v['lightSpeed_v']!,
     ),
     Formula(
@@ -1641,7 +1655,7 @@ class StandardFormulas {
       latex: 'v = c_0 / n',
       targetQuantityId: 'lightSpeed_v',
       requiredQuantityIds: ['refractiveIndex_n'],
-      isValid: (v) => v['refractiveIndex_n']! != 0,
+      isValid: (v, userIds) => v['refractiveIndex_n']! != 0,
       calculate: (v) => 299792458.0 / v['refractiveIndex_n']!,
     ),
 
@@ -1657,7 +1671,7 @@ class StandardFormulas {
       latex: 'f = \\frac{d_o \\cdot d_i}{d_o + d_i}',
       targetQuantityId: 'focalLength_f',
       requiredQuantityIds: ['objectDistance_do', 'imageDistance_di'],
-      isValid: (v) => (v['objectDistance_do']! + v['imageDistance_di']!) != 0,
+      isValid: (v, userIds) => (v['objectDistance_do']! + v['imageDistance_di']!) != 0,
       calculate: (v) =>
           (v['objectDistance_do']! * v['imageDistance_di']!) /
           (v['objectDistance_do']! + v['imageDistance_di']!),
@@ -1671,7 +1685,7 @@ class StandardFormulas {
       latex: 'd_o = \\frac{f \\cdot d_i}{d_i - f}',
       targetQuantityId: 'objectDistance_do',
       requiredQuantityIds: ['focalLength_f', 'imageDistance_di'],
-      isValid: (v) => (v['imageDistance_di']! - v['focalLength_f']!) != 0,
+      isValid: (v, userIds) => (v['imageDistance_di']! - v['focalLength_f']!) != 0,
       calculate: (v) =>
           (v['focalLength_f']! * v['imageDistance_di']!) /
           (v['imageDistance_di']! - v['focalLength_f']!),
@@ -1685,7 +1699,7 @@ class StandardFormulas {
       latex: 'd_i = \\frac{f \\cdot d_o}{d_o - f}',
       targetQuantityId: 'imageDistance_di',
       requiredQuantityIds: ['focalLength_f', 'objectDistance_do'],
-      isValid: (v) => (v['objectDistance_do']! - v['focalLength_f']!) != 0,
+      isValid: (v, userIds) => (v['objectDistance_do']! - v['focalLength_f']!) != 0,
       calculate: (v) =>
           (v['focalLength_f']! * v['objectDistance_do']!) /
           (v['objectDistance_do']! - v['focalLength_f']!),
