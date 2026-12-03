@@ -886,7 +886,9 @@ class StandardFormulas {
       latex: 'F = P / v',
       targetQuantityId: 'force_F',
       requiredQuantityIds: ['instantaneousPower_Pinst', 'velocity_v'],
-      isValid: (v, userIds) => v['velocity_v']! != 0,
+      // Dairesel harekette merkezcil kuvvet hıza diktir; P=0 kuvveti belirlemez
+      isValid: (v, userIds) =>
+          v['velocity_v']! != 0 && !userIds.contains('radius_r'),
       calculate: (v) => v['instantaneousPower_Pinst']! / v['velocity_v']!,
     ),
     Formula(
@@ -898,7 +900,9 @@ class StandardFormulas {
       latex: 'v = P / F',
       targetQuantityId: 'velocity_v',
       requiredQuantityIds: ['instantaneousPower_Pinst', 'force_F'],
-      isValid: (v, userIds) => v['force_F']! != 0,
+      // Dairesel harekette P=0 hızı belirlemez (kuvvet hıza diktir)
+      isValid: (v, userIds) =>
+          v['force_F']! != 0 && !userIds.contains('radius_r'),
       calculate: (v) => v['instantaneousPower_Pinst']! / v['force_F']!,
     ),
 

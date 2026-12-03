@@ -262,6 +262,34 @@ void extraFormulaTests() {
     });
   });
 
+  group('Güç tersleri dairesel bağlamda (CodeRabbit regresyonu)', () {
+    test('r=5, v=10, Pinst=0 merkezcil kuvveti 0 yapmaz', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.radius, value: 5, selectedUnit: StandardUnits.findUnit('radius_r', 'm')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.velocity, value: 10, selectedUnit: StandardUnits.findUnit('velocity_v', 'm_s')),
+        InputRowModel(rowId: '3', quantity: StandardQuantities.instantaneousPower, value: 0, selectedUnit: StandardUnits.findUnit('instantaneousPower_Pinst', 'watt')),
+      ]);
+      expect(r.allKnownValues.containsKey('force_F'), isFalse);
+    });
+
+    test('Dairesel bağlamda P=0 ve F verilince hız türetilmez', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.radius, value: 5, selectedUnit: StandardUnits.findUnit('radius_r', 'm')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.force, value: 4, selectedUnit: StandardUnits.findUnit('force_F', 'newton')),
+        InputRowModel(rowId: '3', quantity: StandardQuantities.instantaneousPower, value: 0, selectedUnit: StandardUnits.findUnit('instantaneousPower_Pinst', 'watt')),
+      ]);
+      expect(r.allKnownValues.containsKey('velocity_v'), isFalse);
+    });
+
+    test('Doğrusal harekette P ve v verilince F hâlâ bulunur', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.velocity, value: 10, selectedUnit: StandardUnits.findUnit('velocity_v', 'm_s')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.instantaneousPower, value: 80, selectedUnit: StandardUnits.findUnit('instantaneousPower_Pinst', 'watt')),
+      ]);
+      expect(r.allKnownValues['force_F'], closeTo(8, 1e-9));
+    });
+  });
+
   group('Tutarlılık denetimi', () {
     test('Tutarsız sabit hız girdileri çelişki olarak işaretlenir', () {
       // v=20, t=5, d=75 sabit hız varsayımıyla bağdaşmaz (v*t=100)

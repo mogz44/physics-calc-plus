@@ -169,6 +169,27 @@ void main() {
   ]);
   check(!r.hasConflicts, 'consistency: clean kinematics no conflicts. conflicts=${r.conflicts}');
 
+  // ---- Regression: power inverses in circular context ----
+  r = InferenceEngine().solve([
+    row('1', StandardQuantities.radius, 5, 'm'),
+    row('2', StandardQuantities.velocity, 10, 'm_s'),
+    row('3', StandardQuantities.instantaneousPower, 0, 'watt'),
+  ]);
+  check(!r.allKnownValues.containsKey('force_F'), 'CR6: circular P=0 gives no F');
+
+  r = InferenceEngine().solve([
+    row('1', StandardQuantities.radius, 5, 'm'),
+    row('2', StandardQuantities.force, 4, 'newton'),
+    row('3', StandardQuantities.instantaneousPower, 0, 'watt'),
+  ]);
+  check(!r.allKnownValues.containsKey('velocity_v'), 'CR6: circular P=0 gives no v');
+
+  r = InferenceEngine().solve([
+    row('1', StandardQuantities.velocity, 10, 'm_s'),
+    row('2', StandardQuantities.instantaneousPower, 80, 'watt'),
+  ]);
+  checkClose(r.allKnownValues['force_F'], 8, 'CR6: linear P=80,v=10 gives F=8');
+
   // Full-catalog sweep: every formula on synthetic consistent inputs is
   // already covered above for the changed areas.
   print(failures == 0 ? 'ALL PASS' : '$failures FAILURES');
