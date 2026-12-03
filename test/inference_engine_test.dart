@@ -262,6 +262,27 @@ void extraFormulaTests() {
     });
   });
 
+  group('v0 ve yol boşluğu (CodeRabbit regresyonu)', () {
+    test('d=75, a=2, t=5 -> v0=10, v=20', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.distance, value: 75, selectedUnit: StandardUnits.findUnit('distance_d', 'm')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.acceleration, value: 2, selectedUnit: StandardUnits.findUnit('accel_a', 'm_s2')),
+        InputRowModel(rowId: '3', quantity: StandardQuantities.time, value: 5, selectedUnit: StandardUnits.findUnit('time_t', 's')),
+      ]);
+      expect(r.allKnownValues['initialVelocity_v0'], closeTo(10, 1e-9));
+      expect(r.allKnownValues['velocity_v'], closeTo(20, 1e-9));
+      expect(r.hasConflicts, isFalse);
+    });
+
+    test('Yol yokken a=2, t=5 -> v=10 kısayolu çalışır', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.acceleration, value: 2, selectedUnit: StandardUnits.findUnit('accel_a', 'm_s2')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.time, value: 5, selectedUnit: StandardUnits.findUnit('time_t', 's')),
+      ]);
+      expect(r.allKnownValues['velocity_v'], closeTo(10, 1e-9));
+    });
+  });
+
   group('Güç tersleri dairesel bağlamda (CodeRabbit regresyonu)', () {
     test('r=5, v=10, Pinst=0 merkezcil kuvveti 0 yapmaz', () {
       final r = InferenceEngine().solve([

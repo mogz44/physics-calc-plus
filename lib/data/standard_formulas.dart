@@ -67,8 +67,12 @@ class StandardFormulas {
       requiredQuantityIds: ['accel_a', 'time_t'],
       // İlk hız biliniyorsa v = v0 + a·t formülü devralır; yarıçap varsa
       // (dairesel hareket) doğrusal ivme kısayolu kullanılmaz
+      // Yol (d) ve zaman biliniyorsa v0 önce d = v0·t + ½at² ile bulunmalıdır;
+      // aksi halde v0=0 varsayımı verilen yolla çelişebilir
       isValid: (v, userIds) =>
-          (v['initialVelocity_v0'] ?? 0) == 0 && !userIds.contains('radius_r'),
+          (v['initialVelocity_v0'] ?? 0) == 0 &&
+          !userIds.contains('radius_r') &&
+          !(v.containsKey('distance_d') && v['time_t']! != 0),
       calculate: (v) => v['accel_a']! * v['time_t']!,
     ),
     Formula(
@@ -565,6 +569,21 @@ class StandardFormulas {
       requiredQuantityIds: ['velocity_v', 'accel_a', 'time_t'],
       isValid: (v, userIds) => !userIds.contains('radius_r'),
       calculate: (v) => v['velocity_v']! - v['accel_a']! * v['time_t']!,
+    ),
+    Formula(
+      id: 'kinematics_v0_from_dat',
+      groupName: 'İvmeli Hareket (İlk Hızlı)',
+      groupNameEn: 'Accelerated Motion (Initial Velocity)',
+      description: 'İlk Hız Hesabı (Yol ve Zamandan)',
+      descriptionEn: 'Initial Velocity (from Distance and Time)',
+      latex: 'v_0 = \\frac{d - \\frac{1}{2} a \\cdot t^2}{t}',
+      targetQuantityId: 'initialVelocity_v0',
+      requiredQuantityIds: ['distance_d', 'accel_a', 'time_t'],
+      isValid: (v, userIds) =>
+          v['time_t']! != 0 && !userIds.contains('radius_r'),
+      calculate: (v) =>
+          (v['distance_d']! - 0.5 * v['accel_a']! * math.pow(v['time_t']!, 2)) /
+          v['time_t']!,
     ),
     Formula(
       id: 'kinematics_time_from_vv0a',

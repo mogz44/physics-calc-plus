@@ -169,6 +169,22 @@ void main() {
   ]);
   check(!r.hasConflicts, 'consistency: clean kinematics no conflicts. conflicts=${r.conflicts}');
 
+  // ---- Regression: v0 from d, a, t ----
+  r = InferenceEngine().solve([
+    row('1', StandardQuantities.distance, 75, 'm'),
+    row('2', StandardQuantities.acceleration, 2, 'm_s2'),
+    row('3', StandardQuantities.time, 5, 's'),
+  ]);
+  checkClose(r.allKnownValues['initialVelocity_v0'], 10, 'CR7: d=75,a=2,t=5 gives v0=10');
+  checkClose(r.allKnownValues['velocity_v'], 20, 'CR7: v=20');
+  check(!r.hasConflicts, 'CR7: no conflicts. conflicts=${r.conflicts}');
+
+  r = InferenceEngine().solve([
+    row('1', StandardQuantities.acceleration, 2, 'm_s2'),
+    row('2', StandardQuantities.time, 5, 's'),
+  ]);
+  checkClose(r.allKnownValues['velocity_v'], 10, 'CR7: without d, v=a*t shortcut kept');
+
   // ---- Regression: power inverses in circular context ----
   r = InferenceEngine().solve([
     row('1', StandardQuantities.radius, 5, 'm'),
