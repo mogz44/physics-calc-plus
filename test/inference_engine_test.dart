@@ -5,6 +5,7 @@ import 'package:physics_calc/data/standard_quantities.dart';
 import 'package:physics_calc/data/standard_units.dart';
 
 void main() {
+  extraFormulaTests();
   group('InferenceEngine Tests', () {
     late InferenceEngine engine;
 
@@ -144,6 +145,21 @@ void main() {
 
       expect(result.allKnownValues.containsKey('impulse_I'), isTrue);
       expect(result.allKnownValues['impulse_I'], closeTo(60.0, 0.0001));
+    });
+  });
+}
+
+// Ek formül doğrulamaları (kinematik, elektrik, termodinamik, optik)
+void extraFormulaTests() {
+  group('Extended formulas', () {
+    test('v = v0 + a t ve d = v0 t + 1/2 a t^2', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.initialVelocity, value: 10, selectedUnit: StandardUnits.findUnit('initialVelocity_v0', 'm_s')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.acceleration, value: 2, selectedUnit: StandardUnits.findUnit('accel_a', 'm_s2')),
+        InputRowModel(rowId: '3', quantity: StandardQuantities.time, value: 5, selectedUnit: StandardUnits.findUnit('time_t', 's')),
+      ]);
+      expect(r.allKnownValues['velocity_v'], closeTo(20, 1e-9));
+      expect(r.allKnownValues['distance_d'], closeTo(75, 1e-9));
     });
   });
 }
