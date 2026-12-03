@@ -156,13 +156,14 @@ void main() {
 
   // ---- Consistency check ----
   r = InferenceEngine().solve([
-    row('1', StandardQuantities.velocity, 20, 'm_s'),
-    row('2', StandardQuantities.time, 5, 's'),
-    row('3', StandardQuantities.distance, 75, 'm'),
+    row('1', StandardQuantities.initialVelocity, 10, 'm_s'),
+    row('2', StandardQuantities.acceleration, 2, 'm_s2'),
+    row('3', StandardQuantities.time, 5, 's'),
+    row('4', StandardQuantities.distance, 100, 'm'),
   ]);
   check(r.hasConflicts, 'consistency: conflicts flagged');
   check(r.conflicts.any((c) => c.targetQuantityId == 'distance_d'), 'consistency: distance conflict present');
-  checkClose(r.allKnownValues['distance_d'], 75, 'consistency: kept value');
+  checkClose(r.allKnownValues['distance_d'], 100, 'consistency: kept value');
 
   r = InferenceEngine().solve([
     row('1', StandardQuantities.initialVelocity, 10, 'm_s'),
@@ -243,6 +244,15 @@ void main() {
     row('2', StandardQuantities.time, 5, 's'),
   ]);
   checkClose(r.allKnownValues['velocity_v'], 10, 'CR7: without d, v=a*t shortcut kept');
+
+  r = InferenceEngine().solve([
+    row('1', StandardQuantities.distance, 75, 'm'),
+    row('2', StandardQuantities.velocity, 20, 'm_s'),
+    row('3', StandardQuantities.time, 5, 's'),
+  ]);
+  checkClose(r.allKnownValues['initialVelocity_v0'], 10, 'CR7b: d=75,v=20,t=5 gives v0=10');
+  checkClose(r.allKnownValues['accel_a'], 2, 'CR7b: a=2');
+  check(!r.hasConflicts, 'CR7b: no conflicts. conflicts=${r.conflicts}');
 
   // ---- Regression: power inverses in circular context ----
   r = InferenceEngine().solve([

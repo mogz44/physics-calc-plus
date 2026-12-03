@@ -82,11 +82,26 @@ class StandardFormulas {
       latex: 'a = v / t',
       targetQuantityId: 'accel_a',
       requiredQuantityIds: ['velocity_v', 'time_t'],
+      // Yol (d) kullanıcı girdiyse v0 önce v0 = 2d/t - v ile bulunmalıdır;
+      // aksi halde v0=0 varsayımı verilen yolla çelişebilir
       isValid: (v, userIds) =>
           v['time_t']! != 0 &&
           (v['initialVelocity_v0'] ?? 0) == 0 &&
-          !userIds.contains('radius_r'),
+          !userIds.contains('radius_r') &&
+          !userIds.contains('distance_d'),
       calculate: (v) => v['velocity_v']! / v['time_t']!,
+    ),
+    Formula(
+      id: 'kinematics_v0_from_dvt',
+      groupName: 'Sabit İvmeli Hareket',
+      description: 'İlk Hız Hesabı (Yol, Hız ve Zamandan)',
+      latex: 'v_0 = \\frac{2d}{t} - v',
+      targetQuantityId: 'initialVelocity_v0',
+      requiredQuantityIds: ['distance_d', 'velocity_v', 'time_t'],
+      isValid: (v, userIds) =>
+          v['time_t']! != 0 && !userIds.contains('radius_r'),
+      calculate: (v) =>
+          2 * v['distance_d']! / v['time_t']! - v['velocity_v']!,
     ),
     Formula(
       id: 'kinematics_time_from_va',

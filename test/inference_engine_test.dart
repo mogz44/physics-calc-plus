@@ -274,6 +274,17 @@ void extraFormulaTests() {
       expect(r.hasConflicts, isFalse);
     });
 
+    test('d=75, v=20, t=5 -> v0=10, a=2 (a=v/t kısayolu bekler)', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.distance, value: 75, selectedUnit: StandardUnits.findUnit('distance_d', 'm')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.velocity, value: 20, selectedUnit: StandardUnits.findUnit('velocity_v', 'm_s')),
+        InputRowModel(rowId: '3', quantity: StandardQuantities.time, value: 5, selectedUnit: StandardUnits.findUnit('time_t', 's')),
+      ]);
+      expect(r.allKnownValues['initialVelocity_v0'], closeTo(10, 1e-9));
+      expect(r.allKnownValues['accel_a'], closeTo(2, 1e-9));
+      expect(r.hasConflicts, isFalse);
+    });
+
     test('Yol yokken a=2, t=5 -> v=10 kısayolu çalışır', () {
       final r = InferenceEngine().solve([
         InputRowModel(rowId: '1', quantity: StandardQuantities.acceleration, value: 2, selectedUnit: StandardUnits.findUnit('accel_a', 'm_s2')),
@@ -353,12 +364,13 @@ void extraFormulaTests() {
   });
 
   group('Tutarlılık denetimi', () {
-    test('Tutarsız sabit hız girdileri çelişki olarak işaretlenir', () {
-      // v=20, t=5, d=75 sabit hız varsayımıyla bağdaşmaz (v*t=100)
+    test('Tutarsız girdiler çelişki olarak işaretlenir (v0=10, a=2, t=5, d=100)', () {
+      // v0=10, a=2, t=5 için gerçek yol 75 m'dir
       final r = InferenceEngine().solve([
-        InputRowModel(rowId: '1', quantity: StandardQuantities.velocity, value: 20, selectedUnit: StandardUnits.findUnit('velocity_v', 'm_s')),
-        InputRowModel(rowId: '2', quantity: StandardQuantities.time, value: 5, selectedUnit: StandardUnits.findUnit('time_t', 's')),
-        InputRowModel(rowId: '3', quantity: StandardQuantities.distance, value: 75, selectedUnit: StandardUnits.findUnit('distance_d', 'm')),
+        InputRowModel(rowId: '1', quantity: StandardQuantities.initialVelocity, value: 10, selectedUnit: StandardUnits.findUnit('initialVelocity_v0', 'm_s')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.acceleration, value: 2, selectedUnit: StandardUnits.findUnit('accel_a', 'm_s2')),
+        InputRowModel(rowId: '3', quantity: StandardQuantities.time, value: 5, selectedUnit: StandardUnits.findUnit('time_t', 's')),
+        InputRowModel(rowId: '4', quantity: StandardQuantities.distance, value: 100, selectedUnit: StandardUnits.findUnit('distance_d', 'm')),
       ]);
       expect(r.hasConflicts, isTrue);
       expect(
@@ -366,7 +378,7 @@ void extraFormulaTests() {
         isTrue,
       );
       // Mevcut değerler korunur
-      expect(r.allKnownValues['distance_d'], closeTo(75, 1e-9));
+      expect(r.allKnownValues['distance_d'], closeTo(100, 1e-9));
     });
 
     test('Negatif işaretli hareket sahte çelişki üretmez (v0=-10, a=2, t=3)', () {
