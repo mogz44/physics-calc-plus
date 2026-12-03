@@ -367,6 +367,27 @@ class StandardUnits {
   static final objectDistanceUnits = _createOpticsDistanceUnits('objectDistance_do');
   static final imageDistanceUnits = _createOpticsDistanceUnits('imageDistance_di');
 
+  // --- HIZ TÜREVLERİ (waveSpeed_v, lightSpeed_v) ---
+  static List<PhysicsUnit> _createVelocityUnitsFor(String qId) => [
+    PhysicsUnit.linear(id: 'm_s', quantityId: qId, name: 'Metre / Saniye', nameEn: 'Meter / Second', symbol: 'm/s', factorToSi: 1.0, isSi: true),
+    PhysicsUnit.linear(id: 'km_h', quantityId: qId, name: 'Kilometre / Saat', nameEn: 'Kilometer / Hour', symbol: 'km/h', factorToSi: 1.0 / 3.6),
+    PhysicsUnit.linear(id: 'km_s', quantityId: qId, name: 'Kilometre / Saniye', nameEn: 'Kilometer / Second', symbol: 'km/s', factorToSi: 1000.0),
+  ];
+
+  static final waveSpeedUnits = _createVelocityUnitsFor('waveSpeed_v');
+  static final lightSpeedUnits = _createVelocityUnitsFor('lightSpeed_v');
+
+  // --- UZAKLIK TÜREVLERİ (gravDistance_r, chargeDistance_r) ---
+  static List<PhysicsUnit> _createDistanceUnitsFor(String qId) => [
+    PhysicsUnit.linear(id: 'm', quantityId: qId, name: 'Metre', nameEn: 'Meter', symbol: 'm', factorToSi: 1.0, isSi: true),
+    PhysicsUnit.linear(id: 'cm', quantityId: qId, name: 'Santimetre', nameEn: 'Centimeter', symbol: 'cm', factorToSi: 0.01),
+    PhysicsUnit.linear(id: 'mm', quantityId: qId, name: 'Milimetre', nameEn: 'Millimeter', symbol: 'mm', factorToSi: 0.001),
+    PhysicsUnit.linear(id: 'km', quantityId: qId, name: 'Kilometre', nameEn: 'Kilometer', symbol: 'km', factorToSi: 1000.0),
+  ];
+
+  static final gravDistanceUnits = _createDistanceUnitsFor('gravDistance_r');
+  static final chargeDistanceUnits = _createDistanceUnitsFor('chargeDistance_r');
+
   /// Büyüklük ID'sine göre birimler haritası
   static final Map<String, List<PhysicsUnit>> _unitsByQuantityId = {
     'distance_d': distanceUnits,
@@ -420,6 +441,10 @@ class StandardUnits {
     'focalLength_f': focalLengthUnits,
     'objectDistance_do': objectDistanceUnits,
     'imageDistance_di': imageDistanceUnits,
+    'waveSpeed_v': waveSpeedUnits,
+    'lightSpeed_v': lightSpeedUnits,
+    'gravDistance_r': gravDistanceUnits,
+    'chargeDistance_r': chargeDistanceUnits,
   };
 
   /// Belirli bir büyüklüğe ait tüm birimleri getirir

@@ -808,13 +808,13 @@ class StandardFormulas {
       descriptionEn: 'Gravitational Force Calculation',
       latex: 'F = G \\frac{m \\cdot M}{r^2}',
       targetQuantityId: 'force_F',
-      requiredQuantityIds: ['mass_m', 'secondMass_M', 'radius_r'],
-      isValid: (v) => v['radius_r']! != 0,
+      requiredQuantityIds: ['mass_m', 'secondMass_M', 'gravDistance_r'],
+      isValid: (v) => v['gravDistance_r']! != 0,
       calculate: (v) =>
           6.674e-11 *
           v['mass_m']! *
           v['secondMass_M']! /
-          math.pow(v['radius_r']!, 2),
+          math.pow(v['gravDistance_r']!, 2),
     ),
     Formula(
       id: 'gravitation_mass2',
@@ -824,11 +824,11 @@ class StandardFormulas {
       descriptionEn: 'Second Mass Calculation',
       latex: 'M = \\frac{F r^2}{G \\cdot m}',
       targetQuantityId: 'secondMass_M',
-      requiredQuantityIds: ['force_F', 'radius_r', 'mass_m'],
+      requiredQuantityIds: ['force_F', 'gravDistance_r', 'mass_m'],
       isValid: (v) => v['mass_m']! != 0,
       calculate: (v) =>
           v['force_F']! *
-          math.pow(v['radius_r']!, 2) /
+          math.pow(v['gravDistance_r']!, 2) /
           (6.674e-11 * v['mass_m']!),
     ),
     Formula(
@@ -838,7 +838,7 @@ class StandardFormulas {
       description: 'Uzaklık Hesabı',
       descriptionEn: 'Distance Calculation',
       latex: 'r = \\sqrt{\\frac{G \\cdot m \\cdot M}{F}}',
-      targetQuantityId: 'radius_r',
+      targetQuantityId: 'gravDistance_r',
       requiredQuantityIds: ['mass_m', 'secondMass_M', 'force_F'],
       isValid: (v) =>
           v['force_F']! != 0 &&
@@ -1150,13 +1150,13 @@ class StandardFormulas {
       descriptionEn: 'Electric Force Calculation',
       latex: 'F = k_e \\frac{q \\cdot Q}{r^2}',
       targetQuantityId: 'force_F',
-      requiredQuantityIds: ['charge_q', 'secondCharge_Q2', 'radius_r'],
-      isValid: (v) => v['radius_r']! != 0,
+      requiredQuantityIds: ['charge_q', 'secondCharge_Q2', 'chargeDistance_r'],
+      isValid: (v) => v['chargeDistance_r']! != 0,
       calculate: (v) =>
           8.9875517923e9 *
           v['charge_q']! *
           v['secondCharge_Q2']! /
-          math.pow(v['radius_r']!, 2),
+          math.pow(v['chargeDistance_r']!, 2),
     ),
     Formula(
       id: 'coulomb_charge2',
@@ -1166,11 +1166,11 @@ class StandardFormulas {
       descriptionEn: 'Second Charge Calculation',
       latex: 'Q = \\frac{F r^2}{k_e \\cdot q}',
       targetQuantityId: 'secondCharge_Q2',
-      requiredQuantityIds: ['force_F', 'radius_r', 'charge_q'],
+      requiredQuantityIds: ['force_F', 'chargeDistance_r', 'charge_q'],
       isValid: (v) => v['charge_q']! != 0,
       calculate: (v) =>
           v['force_F']! *
-          math.pow(v['radius_r']!, 2) /
+          math.pow(v['chargeDistance_r']!, 2) /
           (8.9875517923e9 * v['charge_q']!),
     ),
     Formula(
@@ -1180,7 +1180,7 @@ class StandardFormulas {
       description: 'Uzaklık Hesabı',
       descriptionEn: 'Distance Calculation',
       latex: 'r = \\sqrt{\\frac{k_e \\cdot q \\cdot Q}{F}}',
-      targetQuantityId: 'radius_r',
+      targetQuantityId: 'chargeDistance_r',
       requiredQuantityIds: ['charge_q', 'secondCharge_Q2', 'force_F'],
       isValid: (v) =>
           v['force_F']! != 0 &&
@@ -1547,6 +1547,8 @@ class StandardFormulas {
 
     // ==========================================
     // 32. DALGA HAREKETİ (v = λ·f)
+    // Mekanik hızla (velocity_v) karışmaması için özel bir
+    // dalga hızı büyüklüğü (waveSpeed_v) kullanır.
     // ==========================================
     Formula(
       id: 'wave_speed',
@@ -1555,7 +1557,7 @@ class StandardFormulas {
       description: 'Dalga Hızı Hesabı',
       descriptionEn: 'Wave Speed Calculation',
       latex: 'v = \\lambda \\cdot f',
-      targetQuantityId: 'velocity_v',
+      targetQuantityId: 'waveSpeed_v',
       requiredQuantityIds: ['wavelength_lambda', 'frequency_f'],
       calculate: (v) => v['wavelength_lambda']! * v['frequency_f']!,
     ),
@@ -1567,9 +1569,9 @@ class StandardFormulas {
       descriptionEn: 'Wavelength Calculation',
       latex: '\\lambda = v / f',
       targetQuantityId: 'wavelength_lambda',
-      requiredQuantityIds: ['velocity_v', 'frequency_f'],
+      requiredQuantityIds: ['waveSpeed_v', 'frequency_f'],
       isValid: (v) => v['frequency_f']! != 0,
-      calculate: (v) => v['velocity_v']! / v['frequency_f']!,
+      calculate: (v) => v['waveSpeed_v']! / v['frequency_f']!,
     ),
     Formula(
       id: 'frequency_from_vlambda',
@@ -1579,9 +1581,9 @@ class StandardFormulas {
       descriptionEn: 'Frequency Calculation',
       latex: 'f = v / \\lambda',
       targetQuantityId: 'frequency_f',
-      requiredQuantityIds: ['velocity_v', 'wavelength_lambda'],
+      requiredQuantityIds: ['waveSpeed_v', 'wavelength_lambda'],
       isValid: (v) => v['wavelength_lambda']! != 0,
-      calculate: (v) => v['velocity_v']! / v['wavelength_lambda']!,
+      calculate: (v) => v['waveSpeed_v']! / v['wavelength_lambda']!,
     ),
 
     // ==========================================
@@ -1614,6 +1616,9 @@ class StandardFormulas {
 
     // ==========================================
     // 34. IŞIĞIN KIRILMASI (n = c₀/v)
+    // Mekanik hızla karışmaması için ortamdaki ışık hızı özel bir
+    // büyüklüktür (lightSpeed_v); herhangi bir mekanik hız girilmesi
+    // kırılma indisi türetmez.
     // ==========================================
     Formula(
       id: 'refractive_index_from_cv',
@@ -1623,9 +1628,9 @@ class StandardFormulas {
       descriptionEn: 'Refractive Index Calculation',
       latex: 'n = c_0 / v',
       targetQuantityId: 'refractiveIndex_n',
-      requiredQuantityIds: ['velocity_v'],
-      isValid: (v) => v['velocity_v']! != 0,
-      calculate: (v) => 299792458.0 / v['velocity_v']!,
+      requiredQuantityIds: ['lightSpeed_v'],
+      isValid: (v) => v['lightSpeed_v']! != 0,
+      calculate: (v) => 299792458.0 / v['lightSpeed_v']!,
     ),
     Formula(
       id: 'vel_from_refractive_index',
@@ -1634,7 +1639,7 @@ class StandardFormulas {
       description: 'Ortamdaki Işık Hızı Hesabı',
       descriptionEn: 'Speed of Light in Medium',
       latex: 'v = c_0 / n',
-      targetQuantityId: 'velocity_v',
+      targetQuantityId: 'lightSpeed_v',
       requiredQuantityIds: ['refractiveIndex_n'],
       isValid: (v) => v['refractiveIndex_n']! != 0,
       calculate: (v) => 299792458.0 / v['refractiveIndex_n']!,

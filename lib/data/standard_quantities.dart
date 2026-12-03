@@ -276,6 +276,16 @@ class StandardQuantities {
     defaultUnitId: 'kg',
   );
 
+  static const gravDistance = PhysicsQuantity(
+    id: 'gravDistance_r',
+    name: 'Kütleler Arası Uzaklık',
+    nameEn: 'Distance Between Masses',
+    symbol: 'r',
+    icon: '🪐',
+    category: PhysicsCategory.mechanics,
+    defaultUnitId: 'm',
+  );
+
   // --- ELEKTRİK & MANYETİZMA ---
   static const current = PhysicsQuantity(
     id: 'current_I',
@@ -375,6 +385,16 @@ class StandardQuantities {
     icon: '🧵',
     category: PhysicsCategory.electricity,
     defaultUnitId: 'ohm_m',
+  );
+
+  static const chargeDistance = PhysicsQuantity(
+    id: 'chargeDistance_r',
+    name: 'Yükler Arası Uzaklık',
+    nameEn: 'Distance Between Charges',
+    symbol: 'r',
+    icon: '⚛️',
+    category: PhysicsCategory.electricity,
+    defaultUnitId: 'm',
   );
 
   // --- TERMODİNAMİK ---
@@ -519,6 +539,26 @@ class StandardQuantities {
     defaultUnitId: 'm',
   );
 
+  static const waveSpeed = PhysicsQuantity(
+    id: 'waveSpeed_v',
+    name: 'Dalga Hızı',
+    nameEn: 'Wave Speed',
+    symbol: 'v',
+    icon: '🌊',
+    category: PhysicsCategory.wavesOptics,
+    defaultUnitId: 'm_s',
+  );
+
+  static const lightSpeed = PhysicsQuantity(
+    id: 'lightSpeed_v',
+    name: 'Ortamda Işık Hızı',
+    nameEn: 'Speed of Light in Medium',
+    symbol: 'v',
+    icon: '💡',
+    category: PhysicsCategory.wavesOptics,
+    defaultUnitId: 'm_s',
+  );
+
   /// Tüm kayıtlı büyüklüklerin listesi
   static const List<PhysicsQuantity> all = [
     // Mekanik
@@ -549,6 +589,7 @@ class StandardQuantities {
     normalForce,
     frictionForce,
     secondMass,
+    gravDistance,
     // Elektrik
     current,
     voltage,
@@ -560,6 +601,7 @@ class StandardQuantities {
     magneticField,
     secondCharge,
     resistivity,
+    chargeDistance,
     // Termodinamik
     temperature,
     tempChange,
@@ -576,6 +618,8 @@ class StandardQuantities {
     focalLength,
     objectDistance,
     imageDistance,
+    waveSpeed,
+    lightSpeed,
   ];
 
   static final Map<String, PhysicsQuantity> _byId = {

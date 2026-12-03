@@ -212,4 +212,53 @@ void extraFormulaTests() {
       expect(r.allKnownValues['power_P'], closeTo(60, 1e-9));
     });
   });
+
+  group('Alanlara özel büyüklükler (CodeRabbit regresyonları)', () {
+    test('Mekanik hız kırılma indisi türetmez', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.velocity, value: 10, selectedUnit: StandardUnits.findUnit('velocity_v', 'm_s')),
+      ]);
+      expect(r.allKnownValues.containsKey('refractiveIndex_n'), isFalse);
+    });
+
+    test('Ortamdaki ışık hızından kırılma indisi türetilir', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.lightSpeed, value: 1.5e8, selectedUnit: StandardUnits.findUnit('lightSpeed_v', 'm_s')),
+      ]);
+      expect(r.allKnownValues['refractiveIndex_n'], closeTo(299792458.0 / 1.5e8, 1e-6));
+    });
+
+    test('Dalga hızı mekanik hızı kirletmez (ve tersi)', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.wavelength, value: 2, selectedUnit: StandardUnits.findUnit('wavelength_lambda', 'm')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.frequency, value: 3, selectedUnit: StandardUnits.findUnit('frequency_f', 'hertz')),
+      ]);
+      expect(r.allKnownValues['waveSpeed_v'], closeTo(6, 1e-9));
+      expect(r.allKnownValues.containsKey('velocity_v'), isFalse);
+
+      final r2 = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.velocity, value: 10, selectedUnit: StandardUnits.findUnit('velocity_v', 'm_s')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.wavelength, value: 2, selectedUnit: StandardUnits.findUnit('wavelength_lambda', 'm')),
+      ]);
+      expect(r2.allKnownValues.containsKey('frequency_f'), isFalse);
+    });
+
+    test('Dairesel yarıçap kütle çekimini tetiklemez', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.mass, value: 2, selectedUnit: StandardUnits.findUnit('mass_m', 'kg')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.secondMass, value: 3, selectedUnit: StandardUnits.findUnit('secondMass_M', 'kg')),
+        InputRowModel(rowId: '3', quantity: StandardQuantities.radius, value: 5, selectedUnit: StandardUnits.findUnit('radius_r', 'm')),
+      ]);
+      expect(r.allKnownValues.containsKey('force_F'), isFalse);
+    });
+
+    test('Coulomb kuvveti yükler arası uzaklıkla çalışır', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.charge, value: 1e-6, selectedUnit: StandardUnits.findUnit('charge_q', 'coulomb')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.secondCharge, value: 1e-6, selectedUnit: StandardUnits.findUnit('secondCharge_Q2', 'coulomb')),
+        InputRowModel(rowId: '3', quantity: StandardQuantities.chargeDistance, value: 1, selectedUnit: StandardUnits.findUnit('chargeDistance_r', 'm')),
+      ]);
+      expect(r.allKnownValues['force_F'], closeTo(8.9875517923e-3, 1e-9));
+    });
+  });
 }
