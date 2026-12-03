@@ -377,7 +377,7 @@ class StandardUnits {
   static final waveSpeedUnits = _createVelocityUnitsFor('waveSpeed_v');
   static final lightSpeedUnits = _createVelocityUnitsFor('lightSpeed_v');
 
-  // --- UZAKLIK TÜREVLERİ (gravDistance_r, chargeDistance_r, conductorLength_L) ---
+  // --- UZAKLIK TÜREVLERİ (gravDistance_r, chargeDistance_r, conductorLength_L, plateDistance_d) ---
   static List<PhysicsUnit> _createDistanceUnitsFor(String qId) => [
     PhysicsUnit.linear(id: 'm', quantityId: qId, name: 'Metre', nameEn: 'Meter', symbol: 'm', factorToSi: 1.0, isSi: true),
     PhysicsUnit.linear(id: 'cm', quantityId: qId, name: 'Santimetre', nameEn: 'Centimeter', symbol: 'cm', factorToSi: 0.01),
@@ -388,6 +388,7 @@ class StandardUnits {
   static final gravDistanceUnits = _createDistanceUnitsFor('gravDistance_r');
   static final chargeDistanceUnits = _createDistanceUnitsFor('chargeDistance_r');
   static final conductorLengthUnits = _createDistanceUnitsFor('conductorLength_L');
+  static final plateDistanceUnits = _createDistanceUnitsFor('plateDistance_d');
 
   /// Büyüklük ID'sine göre birimler haritası
   static final Map<String, List<PhysicsUnit>> _unitsByQuantityId = {
@@ -447,6 +448,7 @@ class StandardUnits {
     'gravDistance_r': gravDistanceUnits,
     'chargeDistance_r': chargeDistanceUnits,
     'conductorLength_L': conductorLengthUnits,
+    'plateDistance_d': plateDistanceUnits,
   };
 
   /// Belirli bir büyüklüğe ait tüm birimleri getirir

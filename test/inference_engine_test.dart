@@ -306,6 +306,24 @@ void extraFormulaTests() {
     });
   });
 
+  group('Plakalar arası uzaklık ayrı büyüklük (E=V/d)', () {
+    test('V=100, d=0.5 -> E=200, mekanik yol türetilmez', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.voltage, value: 100, selectedUnit: StandardUnits.findUnit('voltage_V', 'volt')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.plateDistance, value: 0.5, selectedUnit: StandardUnits.findUnit('plateDistance_d', 'm')),
+      ]);
+      expect(r.allKnownValues['electricField_E'], closeTo(200, 1e-9));
+    });
+
+    test('Mekanik yol elektrik alan türetmez', () {
+      final r = InferenceEngine().solve([
+        InputRowModel(rowId: '1', quantity: StandardQuantities.voltage, value: 100, selectedUnit: StandardUnits.findUnit('voltage_V', 'volt')),
+        InputRowModel(rowId: '2', quantity: StandardQuantities.distance, value: 5, selectedUnit: StandardUnits.findUnit('distance_d', 'm')),
+      ]);
+      expect(r.allKnownValues.containsKey('electricField_E'), isFalse);
+    });
+  });
+
   group('Güç tersleri dairesel bağlamda (CodeRabbit regresyonu)', () {
     test('r=5, v=10, Pinst=0 merkezcil kuvveti 0 yapmaz', () {
       final r = InferenceEngine().solve([

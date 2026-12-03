@@ -1171,9 +1171,9 @@ class StandardFormulas {
       descriptionEn: 'Electric Field (V/d)',
       latex: 'E = V / d',
       targetQuantityId: 'electricField_E',
-      requiredQuantityIds: ['voltage_V', 'distance_d'],
-      isValid: (v, userIds) => v['distance_d']! != 0,
-      calculate: (v) => v['voltage_V']! / v['distance_d']!,
+      requiredQuantityIds: ['voltage_V', 'plateDistance_d'],
+      isValid: (v, userIds) => v['plateDistance_d']! != 0,
+      calculate: (v) => v['voltage_V']! / v['plateDistance_d']!,
     ),
 
     // ==========================================

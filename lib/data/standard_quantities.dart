@@ -407,6 +407,16 @@ class StandardQuantities {
     defaultUnitId: 'm',
   );
 
+  static const plateDistance = PhysicsQuantity(
+    id: 'plateDistance_d',
+    name: 'Plakalar Arası Uzaklık',
+    nameEn: 'Distance Between Plates',
+    symbol: 'd',
+    icon: '🔋',
+    category: PhysicsCategory.electricity,
+    defaultUnitId: 'm',
+  );
+
   // --- TERMODİNAMİK ---
   static const temperature = PhysicsQuantity(
     id: 'temperature_T',
@@ -613,6 +623,7 @@ class StandardQuantities {
     resistivity,
     chargeDistance,
     conductorLength,
+    plateDistance,
     // Termodinamik
     temperature,
     tempChange,

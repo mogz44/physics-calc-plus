@@ -187,6 +187,19 @@ void main() {
   checkClose(r.allKnownValues['resistance_R'], 1, 'CR8: R=rho*L/A=1');
   check(!r.allKnownValues.containsKey('distance_d'), 'CR8: resistivity L not displacement');
 
+  // ---- Regression: plate distance for E = V/d ----
+  r = InferenceEngine().solve([
+    row('1', StandardQuantities.voltage, 100, 'volt'),
+    row('2', StandardQuantities.plateDistance, 0.5, 'm'),
+  ]);
+  checkClose(r.allKnownValues['electricField_E'], 200, 'CR9: E=V/d=200');
+
+  r = InferenceEngine().solve([
+    row('1', StandardQuantities.voltage, 100, 'volt'),
+    row('2', StandardQuantities.distance, 5, 'm'),
+  ]);
+  check(!r.allKnownValues.containsKey('electricField_E'), 'CR9: mech distance gives no E');
+
   // ---- Regression: v0 from d, a, t ----
   r = InferenceEngine().solve([
     row('1', StandardQuantities.distance, 75, 'm'),
