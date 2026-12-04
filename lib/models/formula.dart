@@ -9,8 +9,12 @@ class Formula {
   final String targetQuantityId;          // 'accel_a'
   final List<String> requiredQuantityIds; // ['force_F', 'mass_m']
 
-  /// Sıfıra bölünme, negatif karekök vb. matematiksel / fiziksel kısıt kontrolleri
-  final bool Function(Map<String, double> siInputs) isValid;
+  /// Sıfıra bölünme, negatif karekök vb. matematiksel / fiziksel kısıt kontrolleri.
+  /// [siInputs] o ana kadar bilinen tüm SI değerler; [userQuantityIds] kullanıcının
+  /// doğrudan girdiği büyüklükler (bağlam kontrolleri — örn. dairesel hareket için
+  /// yarıçapın kullanıcı tarafından girilmiş olması — yalnızca buna bakmalıdır,
+  /// türetilmiş değerler bağlam kanıtı sayılmaz).
+  final bool Function(Map<String, double> siInputs, Set<String> userQuantityIds) isValid;
 
   /// Değeri hesaplayan ana fonksiyon (Tüm girdiler SI biriminde gelir, SI döner)
   final double Function(Map<String, double> siInputs) calculate;
@@ -42,7 +46,8 @@ class Formula {
     return description;
   }
 
-  static bool _defaultValid(Map<String, double> inputs) => true;
+  static bool _defaultValid(Map<String, double> inputs, Set<String> userIds) =>
+      true;
 
   @override
   String toString() => '$description ($latex)';

@@ -85,7 +85,7 @@ lib/
     ├── calc_engine/                  # Core Inference Engine & UI
     │   ├── engine/inference_engine.dart # Iterative chained resolution loop
     │   ├── models/                   # Formula, InferenceResult, InferenceStep, InputRowModel
-    │   ├── data/standard_formulas.dart# 40+ explicitly solved physics formulas
+    │   ├── data/standard_formulas.dart# 129 explicitly solved physics formulas across Mechanics, Electricity, Thermodynamics and Waves/Optics
     │   └── presentation/             # CalcScreen, InputRowWidget, modals
     │
     └── converter/                    # Physics Converter screen

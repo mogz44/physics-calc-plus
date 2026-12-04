@@ -435,7 +435,7 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 14),
 
-          // GitHub ve IzzyOnDroid Butonları
+          // GitHub Butonu
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -446,25 +446,6 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 icon: const Icon(Icons.code_rounded, size: 16),
                 label: Text(loc.githubLink),
-                style: OutlinedButton.styleFrom(
-                  visualDensity: VisualDensity.compact,
-                  foregroundColor: colorScheme.primary,
-                  side: BorderSide(
-                    color: colorScheme.primary.withValues(alpha: 0.35),
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              OutlinedButton.icon(
-                onPressed: () => _openUrl(
-                  context,
-                  'https://apt.izzysoft.de/fdroid/',
-                ),
-                icon: const Icon(Icons.shop_2_outlined, size: 16),
-                label: Text(loc.izzyLink),
                 style: OutlinedButton.styleFrom(
                   visualDensity: VisualDensity.compact,
                   foregroundColor: colorScheme.primary,
