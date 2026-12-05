@@ -351,13 +351,13 @@ class SettingsScreen extends StatelessWidget {
   Widget _buildSectionHeader(BuildContext context, String title) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.only(left: 4, bottom: 8),
+      padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
       child: Text(
         title,
         style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.bold,
-          letterSpacing: 0.8,
+          letterSpacing: context.loc.letterSpacing(0.8),
           color: theme.colorScheme.onSurfaceVariant,
         ),
       ),

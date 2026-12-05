@@ -184,10 +184,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         _currentPage == _totalPages - 1
                             ? loc.onboardingStart
                             : loc.onboardingNext,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          letterSpacing: 0.3,
+                          letterSpacing: loc.letterSpacing(0.3),
                         ),
                       ),
                     ),
@@ -396,7 +396,7 @@ class _OnboardingPage2 extends StatelessWidget {
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.bold,
-              letterSpacing: 0.8,
+              letterSpacing: loc.letterSpacing(0.8),
               color: colorScheme.primary,
             ),
           ),
@@ -444,7 +444,7 @@ class _OnboardingPage2 extends StatelessWidget {
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.bold,
-              letterSpacing: 0.8,
+              letterSpacing: loc.letterSpacing(0.8),
               color: colorScheme.primary,
             ),
           ),

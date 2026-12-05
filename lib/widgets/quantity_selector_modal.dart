@@ -137,7 +137,7 @@ class _QuantitySelectorModalState extends State<QuantitySelectorModal> {
                 const SizedBox(width: 8),
                 ...PhysicsCategory.values.map((cat) {
                   return Padding(
-                    padding: const EdgeInsets.only(right: 8),
+                    padding: const EdgeInsetsDirectional.only(end: 8),
                     child: FilterChip(
                       label: Text('${cat.icon} ${cat.getLocalizedLabel(loc.languageCode)}'),
                       selected: _selectedCategory == cat,

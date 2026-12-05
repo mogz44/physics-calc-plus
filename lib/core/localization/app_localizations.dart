@@ -19,3 +19,9 @@ extension AppLocalizationsConstants on AppLocalizations {
 extension AppLocalizationsExtension on BuildContext {
   AppLocalizations get loc => AppLocalizations.of(this);
 }
+
+extension AppLocalizationsTextStyle on AppLocalizations {
+  /// Arapça harfler birbirine bağlandığı için harf aralığı verilirse yazı
+  /// kopuk görünür; Arapça'da her zaman 0 döner.
+  double letterSpacing(double value) => languageCode == 'ar' ? 0 : value;
+}
