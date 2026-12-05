@@ -47,11 +47,13 @@ class _QuantitySelectorModalState extends State<QuantitySelectorModal> {
       final query = _searchQuery.toLowerCase();
       final nameTr = q.name.toLowerCase();
       final nameEn = (q.nameEn ?? '').toLowerCase();
+      final nameAr = q.nameAr ?? '';
       final symbol = q.symbol.toLowerCase();
       final id = q.id.toLowerCase();
 
       return nameTr.contains(query) ||
           nameEn.contains(query) ||
+          nameAr.contains(query) ||
           symbol.contains(query) ||
           id.contains(query);
     }).toList();
