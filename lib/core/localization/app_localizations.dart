@@ -15,7 +15,7 @@ extension AppLocalizationsConstants on AppLocalizations {
   String get converterTitle => 'Physics Converter';
   String get licenseGpl => 'GNU General Public License v3.0 (GPL-3.0)';
   String get developedBy => 'Developed with ♥ by Mogz';
-  String get appVersion => 'v1.2.0';
+  String get appVersion => 'v1.3.0';
   String get githubLink => 'GitHub';
 }
 
