@@ -104,7 +104,7 @@
   "onboardingSkip": "Skip",
   "onboardingNext": "Next",
   "onboardingStart": "Get Started",
-  "onboardingPage1Title": "Solve Physics\\nCalculations",
+  "onboardingPage1Title": "Solve Physics\nCalculations",
   "onboardingPage1Subtitle": "Automatically derive new physical quantities from your inputs using the Chained Inference Engine.",
   "onboardingPage1Feature1": "Vertical stacked input cards",
   "onboardingPage1Feature2": "Automatic formula chaining",

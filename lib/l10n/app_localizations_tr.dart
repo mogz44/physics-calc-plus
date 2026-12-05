@@ -214,7 +214,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onboardingStart => 'Başla';
 
   @override
-  String get onboardingPage1Title => 'Fizik Hesaplamalarını\\nÇöz';
+  String get onboardingPage1Title => 'Fizik Hesaplamalarını\nÇöz';
 
   @override
   String get onboardingPage1Subtitle =>

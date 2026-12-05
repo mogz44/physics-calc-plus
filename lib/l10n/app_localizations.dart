@@ -475,7 +475,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingPage1Title.
   ///
   /// In en, this message translates to:
-  /// **'Solve Physics\\nCalculations'**
+  /// **'Solve Physics\nCalculations'**
   String get onboardingPage1Title;
 
   /// No description provided for @onboardingPage1Subtitle.

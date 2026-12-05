@@ -212,7 +212,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingStart => 'Get Started';
 
   @override
-  String get onboardingPage1Title => 'Solve Physics\\nCalculations';
+  String get onboardingPage1Title => 'Solve Physics\nCalculations';
 
   @override
   String get onboardingPage1Subtitle =>
