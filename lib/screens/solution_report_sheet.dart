@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import '../core/localization/app_localizations.dart';
+import '../core/utils/bidi.dart';
 import '../core/utils/number_formatter.dart';
 import '../data/standard_quantities.dart';
 import '../data/standard_units.dart';
@@ -246,11 +247,11 @@ class SolutionReportSheet extends StatelessWidget {
                       Text(q?.icon ?? '📌', style: const TextStyle(fontSize: 14)),
                       const SizedBox(width: 6),
                       Text(
-                        '${q?.symbol ?? qId}: ',
+                        ltrIsolate('${q?.symbol ?? qId}: '),
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       Text(
-                        '${NumberFormatter.format(val)} ${siUnit?.symbol ?? ''}',
+                        ltrIsolate('${NumberFormatter.format(val)} ${siUnit?.symbol ?? ''}'),
                         style: TextStyle(
                           color: theme.colorScheme.primary,
                           fontWeight: FontWeight.w600,
@@ -328,14 +329,17 @@ class SolutionReportSheet extends StatelessWidget {
                     color: theme.colorScheme.secondary.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: MarkdownBody(
-                    data: _formatMathMarkdown(step.formula.latex),
-                    styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
-                      p: TextStyle(
-                        fontFamily: 'monospace',
-                        fontWeight: FontWeight.w600,
-                        fontSize: 13,
-                        color: theme.colorScheme.primary,
+                  child: Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: MarkdownBody(
+                      data: _formatMathMarkdown(step.formula.latex),
+                      styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
+                        p: TextStyle(
+                          fontFamily: 'monospace',
+                          fontWeight: FontWeight.w600,
+                          fontSize: 13,
+                          color: theme.colorScheme.primary,
+                        ),
                       ),
                     ),
                   ),
@@ -370,7 +374,7 @@ class SolutionReportSheet extends StatelessWidget {
                           final inQ = StandardQuantities.getById(e.key);
                           final inUnit = StandardUnits.getSiUnit(e.key);
                           return Text(
-                            '${inQ?.symbol ?? e.key} = ${NumberFormatter.format(e.value)} ${inUnit?.symbol ?? ''}',
+                            ltrIsolate('${inQ?.symbol ?? e.key} = ${NumberFormatter.format(e.value)} ${inUnit?.symbol ?? ''}'),
                             style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
@@ -398,7 +402,7 @@ class SolutionReportSheet extends StatelessWidget {
                         style: const TextStyle(fontSize: 11, color: Colors.grey),
                       ),
                       Text(
-                        '${NumberFormatter.format(step.calculatedValue)} ${siUnit?.symbol ?? ''}',
+                        ltrIsolate('${NumberFormatter.format(step.calculatedValue)} ${siUnit?.symbol ?? ''}'),
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
@@ -437,7 +441,7 @@ class SolutionReportSheet extends StatelessWidget {
             return Chip(
               avatar: Text(q?.icon ?? '📌'),
               label: Text(
-                '${q?.symbol ?? e.key}: ${NumberFormatter.format(e.value)} ${unit?.symbol ?? ''}',
+                ltrIsolate('${q?.symbol ?? e.key}: ${NumberFormatter.format(e.value)} ${unit?.symbol ?? ''}'),
                 style: const TextStyle(fontSize: 12),
               ),
               backgroundColor: theme.cardColor,
