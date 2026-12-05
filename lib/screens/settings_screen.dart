@@ -318,7 +318,7 @@ class SettingsScreen extends StatelessWidget {
                       fit: BoxFit.cover,
                     ),
                   ),
-                  title: const Text('Physics Calc+'),
+                  title: Text(loc.appTitle),
                   subtitle: Text('org.mogz.physicscalc • ${loc.appVersion}'),
                 ),
                 const Divider(height: 1),
