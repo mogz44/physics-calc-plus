@@ -47,11 +47,13 @@ class _QuantitySelectorModalState extends State<QuantitySelectorModal> {
       final query = _searchQuery.toLowerCase();
       final nameTr = q.name.toLowerCase();
       final nameEn = (q.nameEn ?? '').toLowerCase();
+      final nameAr = q.nameAr ?? '';
       final symbol = q.symbol.toLowerCase();
       final id = q.id.toLowerCase();
 
       return nameTr.contains(query) ||
           nameEn.contains(query) ||
+          nameAr.contains(query) ||
           symbol.contains(query) ||
           id.contains(query);
     }).toList();
@@ -137,7 +139,7 @@ class _QuantitySelectorModalState extends State<QuantitySelectorModal> {
                 const SizedBox(width: 8),
                 ...PhysicsCategory.values.map((cat) {
                   return Padding(
-                    padding: const EdgeInsets.only(right: 8),
+                    padding: const EdgeInsetsDirectional.only(end: 8),
                     child: FilterChip(
                       label: Text('${cat.icon} ${cat.getLocalizedLabel(loc.languageCode)}'),
                       selected: _selectedCategory == cat,

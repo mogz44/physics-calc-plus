@@ -4,6 +4,7 @@ class PhysicsUnit {
   final String quantityId; // Hangi büyüklüğe ait olduğu (örn: 'speed_v')
   final String name;       // Türkçe adı ('Kilometre/Saat')
   final String? nameEn;    // İngilizce adı ('Kilometer/Hour')
+  final String? nameAr;    // Arapça adı
   final String symbol;     // 'km/h'
   final bool isSi;         // SI taban birimi mi?
 
@@ -15,6 +16,7 @@ class PhysicsUnit {
     required this.quantityId,
     required this.name,
     this.nameEn,
+    this.nameAr,
     required this.symbol,
     required this.toSi,
     required this.fromSi,
@@ -27,6 +29,7 @@ class PhysicsUnit {
     required String quantityId,
     required String name,
     String? nameEn,
+    String? nameAr,
     required String symbol,
     required double factorToSi,
     bool isSi = false,
@@ -36,6 +39,7 @@ class PhysicsUnit {
       quantityId: quantityId,
       name: name,
       nameEn: nameEn,
+      nameAr: nameAr,
       symbol: symbol,
       isSi: isSi,
       toSi: (val) => val * factorToSi,
@@ -49,6 +53,7 @@ class PhysicsUnit {
     required String quantityId,
     required String name,
     String? nameEn,
+    String? nameAr,
     required String symbol,
     required double factorToSi,
     required double offsetToSi,
@@ -59,6 +64,7 @@ class PhysicsUnit {
       quantityId: quantityId,
       name: name,
       nameEn: nameEn,
+      nameAr: nameAr,
       symbol: symbol,
       isSi: isSi,
       toSi: (val) => (val * factorToSi) + offsetToSi,
@@ -68,6 +74,9 @@ class PhysicsUnit {
 
   /// Dil koduna göre lokalize edilmiş birim adını döner
   String getLocalizedName(String langCode) {
+    if (langCode == 'ar' && nameAr != null && nameAr!.isNotEmpty) {
+      return nameAr!;
+    }
     if (langCode == 'en' && nameEn != null && nameEn!.isNotEmpty) {
       return nameEn!;
     }

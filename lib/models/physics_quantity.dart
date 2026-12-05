@@ -7,6 +7,7 @@ class PhysicsQuantity {
   final String id;
   final String name;       // Türkçe adı
   final String? nameEn;    // İngilizce adı
+  final String? nameAr;    // Arapça adı
   final String symbol;
   final String icon;
   final PhysicsCategory category;
@@ -17,6 +18,7 @@ class PhysicsQuantity {
     required this.id,
     required this.name,
     this.nameEn,
+    this.nameAr,
     required this.symbol,
     required this.icon,
     required this.category,
@@ -24,8 +26,11 @@ class PhysicsQuantity {
     this.bodyId,
   });
 
-  /// Dil koduna göre lokalize edilmiş ad döner ('tr' veya 'en')
+  /// Dil koduna göre lokalize edilmiş ad döner ('tr', 'en' veya 'ar')
   String getLocalizedName(String langCode) {
+    if (langCode == 'ar' && nameAr != null && nameAr!.isNotEmpty) {
+      return nameAr!;
+    }
     if (langCode == 'en' && nameEn != null && nameEn!.isNotEmpty) {
       return nameEn!;
     }
@@ -45,6 +50,7 @@ class PhysicsQuantity {
     String? id,
     String? name,
     String? nameEn,
+    String? nameAr,
     String? symbol,
     String? icon,
     PhysicsCategory? category,
@@ -55,6 +61,7 @@ class PhysicsQuantity {
       id: id ?? this.id,
       name: name ?? this.name,
       nameEn: nameEn ?? this.nameEn,
+      nameAr: nameAr ?? this.nameAr,
       symbol: symbol ?? this.symbol,
       icon: icon ?? this.icon,
       category: category ?? this.category,

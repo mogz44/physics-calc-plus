@@ -190,6 +190,7 @@ class _InputRowWidgetState extends State<InputRowWidget> {
                     height: 48,
                     child: TextField(
                       controller: _controller,
+                      textDirection: TextDirection.ltr,
                       keyboardType: const TextInputType.numberWithOptions(
                         decimal: true,
                         signed: true,

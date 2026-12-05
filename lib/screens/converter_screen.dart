@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/localization/app_localizations.dart';
+import '../core/utils/bidi.dart';
 import '../core/utils/number_formatter.dart';
 import '../widgets/quantity_selector_modal.dart';
 import '../data/standard_quantities.dart';
@@ -128,6 +129,7 @@ class _ConverterScreenState extends State<ConverterScreen> {
                   // Sayısal Girdi
                   TextField(
                     controller: _inputController,
+                    textDirection: TextDirection.ltr,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
                     style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                     decoration: InputDecoration(
@@ -230,7 +232,7 @@ class _ConverterScreenState extends State<ConverterScreen> {
                 child: Column(
                   children: [
                     Text(
-                      '${NumberFormatter.format(_inputValue)} ${_fromUnit!.symbol} =',
+                      ltrIsolate('${NumberFormatter.format(_inputValue)} ${_fromUnit!.symbol} ='),
                       style: TextStyle(
                         fontSize: 16,
                         color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
@@ -238,7 +240,7 @@ class _ConverterScreenState extends State<ConverterScreen> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      '${NumberFormatter.format(converted)} ${_toUnit!.symbol}',
+                      ltrIsolate('${NumberFormatter.format(converted)} ${_toUnit!.symbol}'),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 32,
@@ -286,7 +288,7 @@ class _ConverterScreenState extends State<ConverterScreen> {
                     ),
                     subtitle: u.isSi ? Text(loc.siBaseUnit, style: const TextStyle(fontSize: 11, color: Colors.green)) : null,
                     trailing: Text(
-                      '${NumberFormatter.format(valInThisUnit)} ${u.symbol}',
+                      ltrIsolate('${NumberFormatter.format(valInThisUnit)} ${u.symbol}'),
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,

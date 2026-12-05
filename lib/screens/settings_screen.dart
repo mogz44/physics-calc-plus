@@ -108,6 +108,16 @@ class SettingsScreen extends StatelessWidget {
                   Navigator.pop(ctx);
                 },
               ),
+              _buildDialogOption(
+                context,
+                title: loc.arabic,
+                customLeading: _buildBadge(context, 'AR', colorScheme.primary),
+                isSelected: currentCode == 'ar',
+                onTap: () {
+                  controller.setLocale(const Locale('ar'));
+                  Navigator.pop(ctx);
+                },
+              ),
             ],
           ),
           actions: [
@@ -213,6 +223,8 @@ class SettingsScreen extends StatelessWidget {
       currentLangLabel = loc.turkish;
     } else if (settings.locale?.languageCode == 'en') {
       currentLangLabel = loc.english;
+    } else if (settings.locale?.languageCode == 'ar') {
+      currentLangLabel = loc.arabic;
     }
 
     return Scaffold(
@@ -306,7 +318,7 @@ class SettingsScreen extends StatelessWidget {
                       fit: BoxFit.cover,
                     ),
                   ),
-                  title: const Text('Physics Calc+'),
+                  title: Text(loc.appTitle),
                   subtitle: Text('org.mogz.physicscalc • ${loc.appVersion}'),
                 ),
                 const Divider(height: 1),
@@ -339,13 +351,13 @@ class SettingsScreen extends StatelessWidget {
   Widget _buildSectionHeader(BuildContext context, String title) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.only(left: 4, bottom: 8),
+      padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
       child: Text(
         title,
         style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.bold,
-          letterSpacing: 0.8,
+          letterSpacing: context.loc.letterSpacing(0.8),
           color: theme.colorScheme.onSurfaceVariant,
         ),
       ),

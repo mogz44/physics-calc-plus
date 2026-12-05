@@ -1,0 +1,126 @@
+{
+  "@@locale": "en",
+  "navCalculator": "Calculator",
+  "navConverter": "Converter",
+  "navSettings": "Settings",
+  "addValue": "Add Value",
+  "viewReport": "View Solution Report",
+  "viewReportWithCount": "View Solution Report ({count} Values)",
+  "@viewReportWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clearInputs": "Clear Inputs",
+  "deleteRow": "Delete Row",
+  "selectQuantity": "Select Physical Quantity",
+  "searchQuantityHint": "Search quantity or symbol (e.g. Power, W, v)...",
+  "all": "All",
+  "noResults": "No results found",
+  "knownValuesHeader": "KNOWN VALUES",
+  "verticalCardsSubtitle": "Vertical Input Cards",
+  "derivedCountBanner": "{count} new quantities derived in chain!",
+  "@derivedCountBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inspect": "Inspect",
+  "enterValueHint": "Enter value (e.g. 10.5)",
+  "unit": "Unit",
+  "invalidInputWarning": "Please enter a valid quantity and numerical value.",
+  "solutionReport": "Solution Report",
+  "chainedInferenceEngine": "Chained Inference Engine",
+  "derivedQuantitiesTitle": "Derived Quantities ({count})",
+  "@derivedQuantitiesTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noDerivedQuantitiesWarning": "No new quantities could be derived with the provided parameters. Try adding more parameters.",
+  "solutionTreeTitle": "Step-by-Step Solution Tree",
+  "stepIndex": "Step {index}",
+  "@stepIndex": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "stepsCount": "{count} Steps",
+  "@stepsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "usedParameters": "Used Parameters:",
+  "initialInputsNormalized": "Initial Inputs (SI Normalized):",
+  "quantityToConvert": "Quantity to Convert",
+  "valueToConvert": "Value to Convert",
+  "fromUnit": "From Unit",
+  "toUnit": "To Unit",
+  "swapUnits": "Swap Units",
+  "allEquivalentUnits": "All Equivalent Units ({name})",
+  "@allEquivalentUnits": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "siBaseUnit": "SI Base Unit",
+  "settingsTitle": "Settings",
+  "calcEngineSection": "CALCULATION ENGINE",
+  "decimalPrecision": "Decimal Precision",
+  "decimalPrecisionSubtitle": "Default 4 digits (Smart formatting)",
+  "digitsCount": "4 Digits",
+  "autoSiNormalization": "Automatic SI Normalization",
+  "autoSiSubtitle": "Units converted to SI base before calculation",
+  "zeroDivisionGuard": "Division by Zero Guard",
+  "zeroDivisionSubtitle": "Mathematical constraints (isValid) validated",
+  "appearanceSection": "APPEARANCE",
+  "themeSetting": "Theme",
+  "themeSystem": "System Default",
+  "themeLight": "Light Theme",
+  "themeDark": "Dark Theme",
+  "languageSetting": "Language",
+  "turkish": "Turkish (TR)",
+  "english": "English (EN)",
+  "cardArchitecture": "Card Architecture",
+  "cardArchitectureSubtitle": "Vertical Stacked Card Design",
+  "active": "Active",
+  "aboutSection": "ABOUT & LICENSE",
+  "license": "License",
+  "privacyFdroid": "F-Droid & Privacy",
+  "privacySubtitle": "100% Offline, Zero Trackers, Fully Open Source",
+  "onboardingSkip": "Skip",
+  "onboardingNext": "Next",
+  "onboardingStart": "Get Started",
+  "onboardingPage1Title": "Solve Physics\nCalculations",
+  "onboardingPage1Subtitle": "Automatically derive new physical quantities from your inputs using the Chained Inference Engine.",
+  "onboardingPage1Feature1": "Vertical stacked input cards",
+  "onboardingPage1Feature2": "Automatic formula chaining",
+  "onboardingPage1Feature3": "Step-by-step solution report",
+  "onboardingPage2Title": "Choose Your Preferences",
+  "onboardingPage2Subtitle": "Set your language and theme now. You can change them anytime in Settings.",
+  "onboardingPage2ThemeLabel": "Theme",
+  "onboardingPage2LangLabel": "Language",
+  "systemDefault": "System",
+  "onboardingPage3Title": "How to Use?",
+  "onboardingPage3Subtitle": "Start solving physics problems in just a few steps!",
+  "onboardingPage3Step1": "1. Tap \"Add Value\" to add physical quantities",
+  "onboardingPage3Step2": "2. Enter quantity, value and unit for each card",
+  "onboardingPage3Step3": "3. The engine automatically derives new values",
+  "onboardingPage3Step4": "4. Tap \"View Report\" for detailed analysis",
+  "viewOnboardingAgain": "View Onboarding Again",
+  "viewOnboardingSubtitle": "Reopen the app guide from the beginning",
+  "arabic": "Arabic (AR)"
+}

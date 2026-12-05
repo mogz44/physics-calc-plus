@@ -125,7 +125,7 @@ class _CalcScreenState extends State<CalcScreen> {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
-                      letterSpacing: 0.8,
+                      letterSpacing: loc.letterSpacing(0.8),
                       color: colorScheme.onSurfaceVariant,
                     ),
                   ),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:physics_calc/screens/onboarding_screen.dart';
 import 'core/localization/app_localizations.dart';
 import 'core/settings/app_settings_controller.dart';
@@ -34,13 +33,9 @@ class PhysicsCalcApp extends StatelessWidget {
           darkTheme: AppTheme.darkTheme,
           themeMode: settings.themeMode,
           locale: settings.locale,
-          supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: const [
-            AppLocalizationsDelegate(),
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
+          // Sıra önemli: desteklenmeyen sistem dillerinde ilk dil (tr) kullanılır.
+          supportedLocales: const [Locale('tr'), Locale('en'), Locale('ar')],
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
           home: showOnboarding 
               ? const OnboardingScreen() 
               : const MainNavigationScreen(),
