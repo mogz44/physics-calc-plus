@@ -108,6 +108,16 @@ class SettingsScreen extends StatelessWidget {
                   Navigator.pop(ctx);
                 },
               ),
+              _buildDialogOption(
+                context,
+                title: loc.arabic,
+                customLeading: _buildBadge(context, 'AR', colorScheme.primary),
+                isSelected: currentCode == 'ar',
+                onTap: () {
+                  controller.setLocale(const Locale('ar'));
+                  Navigator.pop(ctx);
+                },
+              ),
             ],
           ),
           actions: [
@@ -213,6 +223,8 @@ class SettingsScreen extends StatelessWidget {
       currentLangLabel = loc.turkish;
     } else if (settings.locale?.languageCode == 'en') {
       currentLangLabel = loc.english;
+    } else if (settings.locale?.languageCode == 'ar') {
+      currentLangLabel = loc.arabic;
     }
 
     return Scaffold(

@@ -34,7 +34,7 @@ class PhysicsCalcApp extends StatelessWidget {
           themeMode: settings.themeMode,
           locale: settings.locale,
           // Sıra önemli: desteklenmeyen sistem dillerinde ilk dil (tr) kullanılır.
-          supportedLocales: const [Locale('tr'), Locale('en')],
+          supportedLocales: const [Locale('tr'), Locale('en'), Locale('ar')],
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           home: showOnboarding 
               ? const OnboardingScreen() 

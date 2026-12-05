@@ -38,6 +38,8 @@ class AppSettingsController extends ChangeNotifier {
         _locale = const Locale('tr');
       } else if (langStr == 'en') {
         _locale = const Locale('en');
+      } else if (langStr == 'ar') {
+        _locale = const Locale('ar');
       } else {
         _locale = null; // Sistem varsayılanı
       }

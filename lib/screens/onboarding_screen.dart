@@ -475,6 +475,13 @@ class _OnboardingPage2 extends StatelessWidget {
                     isSelected: currentCode == 'en',
                     onTap: () => settings.setLocale(const Locale('en')),
                   ),
+                  const SizedBox(height: 8),
+                  _LanguageTile(
+                    code: 'AR',
+                    label: loc.arabic,
+                    isSelected: currentCode == 'ar',
+                    onTap: () => settings.setLocale(const Locale('ar')),
+                  ),
                 ],
               );
             },
