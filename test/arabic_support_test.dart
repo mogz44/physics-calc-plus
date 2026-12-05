@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:physics_calc/app.dart';
+import 'package:physics_calc/core/localization/app_localizations.dart';
 import 'package:physics_calc/core/settings/app_settings_controller.dart';
 import 'package:physics_calc/core/settings/app_settings_scope.dart';
 import 'package:physics_calc/data/standard_formulas.dart';
@@ -178,6 +179,40 @@ void main() {
       await tester.tap(arabic);
       await tester.pumpAndSettle();
       expect(controller.locale, const Locale('ar'));
+    });
+  });
+
+  group('Düzeltmeler', () {
+    testWidgets('onboarding başlığı üç dilde gerçek satır sonu içerir', (tester) async {
+      for (final code in ['tr', 'en', 'ar']) {
+        await _pumpApp(tester, locale: Locale(code), firstRun: true);
+        final title = AppLocalizations.of(
+                tester.element(find.byType(Scaffold).first))
+            .onboardingPage1Title;
+        expect(title.contains('\n'), isTrue, reason: code);
+        expect(title.contains(r'\n'), isFalse, reason: code);
+      }
+    });
+
+    testWidgets('büyüklük aramasında Arapça ad bulunur', (tester) async {
+      await _pumpApp(tester, locale: const Locale('ar'));
+      await tester.tap(find.text('اختيار كمية فيزيائية').first);
+      await tester.pumpAndSettle();
+
+      Finder result(String text) => find.descendant(
+          of: find.byType(ListTile), matching: find.textContaining(text));
+
+      await tester.enterText(find.byType(TextField).last, 'الكتلة');
+      await tester.pumpAndSettle();
+      expect(result('الكتلة'), findsWidgets);
+      expect(result('السرعة'), findsNothing);
+
+      // Türkçe, İngilizce ve sembol aramaları çalışmaya devam eder.
+      for (final query in ['kütle', 'Mass']) {
+        await tester.enterText(find.byType(TextField).last, query);
+        await tester.pumpAndSettle();
+        expect(result('الكتلة'), findsWidgets, reason: query);
+      }
     });
   });
 }
